@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#140b08">
-<meta name="description" content="Dimasik_31 — CNNSF Log: логер /invite и /setrank с ImGui-панелью для Arizona RP. Открытый код, скачивание в один клик, поддержка в Telegram.">
-<title>DIMASIK.DEV — CNNSF Log и скрипты для Arizona RP · Dimasik_31</title>
+<meta name="description" content="Dimasik_31 — CNNSF Log и FamLog: логеры /invite, /setrank, /faminvite, /famsetrank с ImGui-панелями для Arizona RP. Открытый код, скачивание в один клик.">
+<title>DIMASIK.DEV — CNNSF Log и FamLog для Arizona RP · Dimasik_31</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23ff6b1a'/><text x='50' y='73' font-size='62' font-family='Arial, sans-serif' font-weight='900' text-anchor='middle' fill='%231a0a05'>D</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -217,6 +217,9 @@ h1{font-family:var(--fd);font-size:clamp(2.3rem,5.2vw,4.2rem);line-height:1.08;l
 .panel{background:#191919;border:1px solid #333;border-radius:10px;box-shadow:0 30px 70px -30px rgba(0,0,0,.8);overflow:hidden}
 .panel-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#141414;border-bottom:1px solid #2c2c2c;font-size:13px;font-weight:700;color:#f2f2f2}
 .panel-head .dot{width:10px;height:10px}
+.panel-tabs{display:flex;gap:4px;padding:8px 12px 0;background:#141414}
+.ptab{font-size:11.5px;font-weight:700;color:#9a9a9a;padding:6px 12px;border-radius:6px 6px 0 0;background:#1f1f1f}
+.ptab.on{color:#f2f2f2;background:#262626}
 .panel-body{padding:14px 16px}
 .panel-stat{display:flex;align-items:center;gap:14px;font-size:12.5px;margin-bottom:10px;flex-wrap:wrap}
 .panel-stat b{color:#4de64d;font-weight:700}
@@ -464,7 +467,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
     </a>
     <div class="nav-links">
       <a class="nav-link" data-sec="catalog" href="#catalog">Каталог</a>
-      <a class="nav-link" data-sec="about" href="#about">Скрипт</a>
+      <a class="nav-link" data-sec="about" href="#about">Скрипты</a>
       <a class="nav-link" data-sec="install" href="#install">Установка</a>
       <a class="nav-link" data-sec="servers" href="#servers">Серверы</a>
       <a class="nav-link" data-sec="faq" href="#faq">FAQ</a>
@@ -480,7 +483,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
   <div id="navProgress"></div>
   <div id="mobileMenu" class="mmenu">
     <a class="m-link" href="#catalog">Каталог</a>
-    <a class="m-link" href="#about">Скрипт</a>
+    <a class="m-link" href="#about">Скрипты</a>
     <a class="m-link" href="#install">Установка</a>
     <a class="m-link" href="#servers">Серверы</a>
     <a class="m-link" href="#faq">FAQ</a>
@@ -512,19 +515,19 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
       <div class="hero-copy">
         <span class="hero-eyebrow"><svg class="ic"><use href="#i-sun"></use></svg>Dimasik_31 · open-source · GitHub</span>
         <h1>Скрипты и EXE<br>для <span class="grad">Arizona&nbsp;RP</span></h1>
-        <p class="hero-sub"><b>CNNSF Log</b> — логер для лидеров фракций: каждый <b>/invite</b> и <b>/setrank</b> под контролем, статусы инвайтов и ImGui-панель по команде <b>/cnnsf</b>. Открытый код, скачивание в один клик, поддержка в Telegram.</p>
+        <p class="hero-sub"><b>CNNSF Log</b> и <b>FamLog</b> — логеры для лидеров фракций и семей: каждый <b>/invite</b>, <b>/setrank</b>, <b>/faminvite</b> и <b>/famsetrank</b> под контролем, статусы инвайтов и ImGui-панели <b>/cnnsf</b> и <b>/famlog</b>. Открытый код, скачивание в один клик.</p>
         <div class="hero-chips">
           <span class="hchip"><i style="background:var(--cyan)"></i>SAMP 0.3.7</span>
           <span class="hchip"><i style="background:var(--acid)"></i>MoonLoader 0.26</span>
           <span class="hchip"><i style="background:var(--gold)"></i>MIT License</span>
         </div>
         <div class="hero-cta">
-          <a class="btn btn-p" href="#about">О скрипте<svg class="ic ic16"><use href="#i-right"></use></svg></a>
+          <a class="btn btn-p" href="#about">О скриптах<svg class="ic ic16"><use href="#i-right"></use></svg></a>
           <a class="btn btn-g" data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer"><svg class="ic ic16"><use href="#i-send"></use></svg>Бот поддержки</a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><span class="count" data-key="proj" data-target="1">1</span><small>скрипт в каталоге</small></div>
-          <div class="stat"><span class="count" data-key="cmds" data-target="2">2</span><small>команд под контролем</small></div>
+          <div class="stat"><span class="count" data-key="proj" data-target="2">2</span><small>скрипта в каталоге</small></div>
+          <div class="stat"><span class="count" data-key="cmds" data-target="4">4</span><small>команд под контролем</small></div>
           <div class="stat"><span class="count" data-key="rec" data-target="50">50</span><small>записей в панели</small></div>
           <div class="stat"><span class="count" data-key="srv" data-target="33">33</span><small>сервера</small></div>
         </div>
@@ -533,13 +536,13 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
       <div class="term">
         <div class="term-head">
           <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <span class="term-title">CNNSFPanel.lua — moonloader</span>
+          <span class="term-title">FamLog.lua — moonloader</span>
           <span class="badge t-lua">LUA</span>
         </div>
-        <div class="term-body"><div id="termCode" class="term-code" aria-label="Код скрипта CNNSF Log для MoonLoader"></div></div>
+        <div class="term-body"><div id="termCode" class="term-code" aria-label="Код скрипта FamLog для MoonLoader"></div></div>
         <div class="term-foot"><span class="pulse-dot"></span>moonloader · скрипт загружен<span class="term-keys">Ctrl+R — reload</span></div>
-        <button class="term-chip" data-open-project="cnnsf-log" title="Открыть CNNSF Log">
-          <svg class="ic ic16"><use href="#i-download"></use></svg>v1.0 · 10 ноя · /cnnsf
+        <button class="term-chip" data-open-project="famlog" title="Открыть FamLog">
+          <svg class="ic ic16"><use href="#i-download"></use></svg>v1.1 · 5 дек · /famlog
         </button>
       </div>
     </div>
@@ -562,12 +565,12 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
     <div class="sec-head" data-reveal>
       <span class="eyebrow">// 01 · релизы</span>
       <h2>Каталог проектов</h2>
-      <p>Только мои собственные разработки: открытый код на GitHub, честный changelog и скачивание в один клик. Сейчас в каталоге один живой скрипт — зато свой.</p>
+      <p>Только мои собственные разработки: открытый код на GitHub, честный changelog и скачивание в один клик. Сейчас в каталоге два живых скрипта — CNNSF Log для фракций и FamLog для семей.</p>
     </div>
     <div class="toolbar" data-reveal style="--d:.1s">
       <div class="search">
         <svg class="ic"><use href="#i-search"></use></svg>
-        <input id="searchInp" type="text" placeholder="Поиск: cnnsf, логер, invite…" aria-label="Поиск по каталогу" autocomplete="off">
+        <input id="searchInp" type="text" placeholder="Поиск: cnnsf, famlog, логер, invite…" aria-label="Поиск по каталогу" autocomplete="off">
         <button id="searchClear" aria-label="Очистить поиск"><svg class="ic ic16"><use href="#i-x"></use></svg></button>
       </div>
       <div class="chips" id="typeChips" role="group" aria-label="Фильтр по типу"></div>
@@ -577,7 +580,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
         <option value="az">По алфавиту</option>
       </select>
     </div>
-    <div class="cat-count" data-reveal style="--d:.15s">Показано <b id="catCount">1 из 1</b> · «Скачать» сохраняет файл сразу, клик по карточке открывает детали</div>
+    <div class="cat-count" data-reveal style="--d:.15s">Показано <b id="catCount">2 из 2</b> · «Скачать» сохраняет файл сразу, клик по карточке открывает детали</div>
     <div class="cards" id="cardsGrid"></div>
     <div class="empty" id="emptyState" hidden>
       <svg class="ic"><use href="#i-cactus"></use></svg>
@@ -588,56 +591,120 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
   </div>
 </section>
 
-<!-- О СКРИПТЕ -->
+<!-- О СКРИПТАХ -->
 <section id="about" class="sec">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="eyebrow">// 02 · cnnsf log</span>
-      <h2>CNNSF Log — контроль фракции</h2>
-      <p>Скрипт для лидеров и старшего состава: он запоминает каждый твой <b>/invite</b> и <b>/setrank</b>, сам отмечает принятые инвайты по сообщениям чата и показывает всё в аккуратной ImGui-панели. Больше не нужно держать историю повышений в голове или в блокноте.</p>
+      <span class="eyebrow">// 02 · скрипты</span>
+      <h2>Мои скрипты — подробно</h2>
+      <p>Оба логера запоминают твои команды, сами отмечают принятые инвайты по сообщениям чата и показывают всё в аккуратной ImGui-панели. Переключай вкладки, чтобы посмотреть каждый.</p>
     </div>
-    <div class="about-grid">
-      <div data-reveal>
-        <div class="panel" aria-label="Макет панели CNNSF Log">
-          <div class="panel-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>CNNSF Log | by Dimasik</div>
-          <div class="panel-body">
-            <div class="panel-stat"><b>Статистика</b><span>Всего инвайтов: 12&nbsp;&nbsp;|&nbsp;&nbsp;Всего повышений: 5</span></div>
-            <div class="panel-btns"><span class="pbtn">Очистить инвайты</span><span class="pbtn">Очистить повышения</span><span class="pbtn">Очистить всё</span></div>
-            <div class="panel-cols">
-              <div class="pcol inv">
-                <h6>ИНВАЙТЫ (3)</h6>
-                <div class="prow"><span>[1] Ivan_Petrov</span><span class="st-ok">[принят]</span><span class="tm">14:02</span><span class="rm">×</span></div>
-                <div class="prow"><span>[2] Marco_Vercetti</span><span class="st-wait">[ожидает]</span><span class="tm">14:05</span><span class="rm">×</span></div>
-                <div class="prow"><span>[3] Anna_Smirnova</span><span class="st-ok">[принят]</span><span class="tm">14:11</span><span class="rm">×</span></div>
-              </div>
-              <div class="pcol rank">
-                <h6>ПОВЫШЕНИЯ (2)</h6>
-                <div class="prow"><span>[1] Ivan_Petrov</span><span class="rk">3 → 4</span><span class="tm">14:03</span><span class="rm">×</span></div>
-                <div class="prow"><span>[2] Anna_Smirnova</span><span class="rk">1 → 2</span><span class="tm">14:12</span><span class="rm">×</span></div>
+    <div class="tabs" role="tablist" data-reveal style="--d:.05s">
+      <button class="tab on" data-about="cnnsf" role="tab" aria-selected="true">CNNSF Log</button>
+      <button class="tab" data-about="famlog" role="tab" aria-selected="false">FamLog</button>
+    </div>
+
+    <div id="about-cnnsf" class="about-block">
+      <div class="about-grid">
+        <div data-reveal>
+          <div class="panel" aria-label="Макет панели CNNSF Log">
+            <div class="panel-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>CNNSF Log | by Dimasik</div>
+            <div class="panel-body">
+              <div class="panel-stat"><b>Статистика</b><span>Всего инвайтов: 12&nbsp;&nbsp;|&nbsp;&nbsp;Всего повышений: 5</span></div>
+              <div class="panel-btns"><span class="pbtn">Очистить инвайты</span><span class="pbtn">Очистить повышения</span><span class="pbtn">Очистить всё</span></div>
+              <div class="panel-cols">
+                <div class="pcol inv">
+                  <h6>ИНВАЙТЫ (3)</h6>
+                  <div class="prow"><span>[1] Ivan_Petrov</span><span class="st-ok">[принят]</span><span class="tm">14:02</span><span class="rm">×</span></div>
+                  <div class="prow"><span>[2] Marco_Vercetti</span><span class="st-wait">[ожидает]</span><span class="tm">14:05</span><span class="rm">×</span></div>
+                  <div class="prow"><span>[3] Anna_Smirnova</span><span class="st-ok">[принят]</span><span class="tm">14:11</span><span class="rm">×</span></div>
+                </div>
+                <div class="pcol rank">
+                  <h6>ПОВЫШЕНИЯ (2)</h6>
+                  <div class="prow"><span>[1] Ivan_Petrov</span><span class="rk">3 → 4</span><span class="tm">14:03</span><span class="rm">×</span></div>
+                  <div class="prow"><span>[2] Anna_Smirnova</span><span class="rk">1 → 2</span><span class="tm">14:12</span><span class="rm">×</span></div>
+                </div>
               </div>
             </div>
           </div>
+          <p class="panel-note">Так выглядит панель в игре (команда <b>/cnnsf</b>). Данные на примере — у тебя будут твои ники и время.</p>
         </div>
-        <p class="panel-note">Так выглядит панель в игре (команда <b>/cnnsf</b>). Данные на примере — у тебя будут твои ники и время.</p>
+        <div data-reveal style="--d:.1s">
+          <div class="about-feats">
+            <div class="af"><div class="tile t-lua"><svg class="ic ic20"><use href="#i-send"></use></svg></div><div><b>Лог /invite</b><p>Каждый инвайт записывается с ником игрока и точным временем. Список хранит до 50 последних записей.</p></div></div>
+            <div class="af"><div class="tile t-exe"><svg class="ic ic20"><use href="#i-up"></use></svg></div><div><b>Лог /setrank</b><p>Повышения и понижения фиксируются как «с ранга → на ранг»: скрипт сам находит предыдущий ранг игрока по истории.</p></div></div>
+            <div class="af"><div class="tile t-lib"><svg class="ic ic20"><use href="#i-check"></use></svg></div><div><b>Авто-статус «принят»</b><p>Когда в чате появляется сообщение о принятии инвайта («принял», «принят», «вступил»), запись сама меняет статус с «ожидает» на «принят».</p></div></div>
+            <div class="af"><div class="tile t-lua"><svg class="ic ic20"><use href="#i-gauge"></use></svg></div><div><b>Счётчики за сессию</b><p>Сверху панели — сколько всего инвайтов и повышений ты сделал за сессию. Удобно для отчётов лидеру.</p></div></div>
+            <div class="af"><div class="tile t-exe"><svg class="ic ic20"><use href="#i-x"></use></svg></div><div><b>Гибкая очистка</b><p>Удаление записи по одной (×), очистка только инвайтов, только повышений или всего сразу.</p></div></div>
+            <div class="af"><div class="tile t-lib"><svg class="ic ic20"><use href="#i-term"></use></svg></div><div><b>Панель /cnnsf</b><p>Тёмная ImGui-тема со скруглениями, две колонки, курсор показывается только когда панель открыта. Ничего не мешает игре.</p></div></div>
+          </div>
+          <div class="cmd-row">
+            <span class="cmd">/cnnsf<small>открыть / закрыть панель</small></span>
+            <span class="cmd">Ctrl+R<small>перезагрузка скриптов</small></span>
+          </div>
+          <div class="req-chips"><span>MoonLoader 0.26+</span><span>SAMPFUNCS</span><span>mimgui</span><span>encoding</span></div>
+          <p class="panel-note">Записи живут в памяти сессии: после Ctrl+R или перезахода в игру списки очищаются — это осознанно, скрипт ничего не пишет на диск.</p>
+          <div class="about-cta">
+            <a class="btn btn-p" href="https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua" data-dl-file="CNNSFPanel.lua" data-dl-url="https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua" data-dl-id="cnnsf-log"><svg class="ic ic16"><use href="#i-download"></use></svg>Скачать CNNSFPanel.lua</a>
+            <a class="btn btn-g" href="https://github.com/goroladuca-cloud/CNNSFPanel.lua" target="_blank" rel="noopener noreferrer"><svg class="ic ic16"><use href="#i-github"></use></svg>Исходный код</a>
+          </div>
+        </div>
       </div>
-      <div data-reveal style="--d:.1s">
-        <div class="about-feats">
-          <div class="af"><div class="tile t-lua"><svg class="ic ic20"><use href="#i-send"></use></svg></div><div><b>Лог /invite</b><p>Каждый инвайт записывается с ником игрока и точным временем. Список хранит до 50 последних записей.</p></div></div>
-          <div class="af"><div class="tile t-exe"><svg class="ic ic20"><use href="#i-up"></use></svg></div><div><b>Лог /setrank</b><p>Повышения и понижения фиксируются как «с ранга → на ранг»: скрипт сам находит предыдущий ранг игрока по истории.</p></div></div>
-          <div class="af"><div class="tile t-lib"><svg class="ic ic20"><use href="#i-check"></use></svg></div><div><b>Авто-статус «принят»</b><p>Когда в чате появляется сообщение о принятии инвайта («принял», «принят», «вступил»), запись сама меняет статус с «ожидает» на «принят».</p></div></div>
-          <div class="af"><div class="tile t-lua"><svg class="ic ic20"><use href="#i-gauge"></use></svg></div><div><b>Счётчики за сессию</b><p>Сверху панели — сколько всего инвайтов и повышений ты сделал за сессию. Удобно для отчётов лидеру.</p></div></div>
-          <div class="af"><div class="tile t-exe"><svg class="ic ic20"><use href="#i-x"></use></svg></div><div><b>Гибкая очистка</b><p>Удаление записи по одной (×), очистка только инвайтов, только повышений или всего сразу.</p></div></div>
-          <div class="af"><div class="tile t-lib"><svg class="ic ic20"><use href="#i-term"></use></svg></div><div><b>Панель /cnnsf</b><p>Тёмная ImGui-тема со скруглениями, две колонки, курсор показывается только когда панель открыта. Ничего не мешает игре.</p></div></div>
+    </div>
+
+    <div id="about-famlog" class="about-block" hidden>
+      <div class="about-grid">
+        <div data-reveal>
+          <div class="panel" aria-label="Макет панели FamLog">
+            <div class="panel-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>FamLog | by Dimasik.dev</div>
+            <div class="panel-tabs"><span class="ptab on">Логи</span><span class="ptab">О скрипте</span></div>
+            <div class="panel-body">
+              <div class="panel-stat"><b>Статистика</b><span>Всего инвайтов: 8&nbsp;&nbsp;|&nbsp;&nbsp;Всего повышений: 3</span></div>
+              <div class="panel-btns"><span class="pbtn">Очистить инвайты</span><span class="pbtn">Очистить повышения</span><span class="pbtn">Очистить всё</span></div>
+              <div class="panel-cols">
+                <div class="pcol inv">
+                  <h6>ИНВАЙТЫ (3)</h6>
+                  <div class="prow"><span>[1] Tony_Montana</span><span class="st-ok">[принят]</span><span class="tm">15:02</span><span class="rm">×</span></div>
+                  <div class="prow"><span>[2] Carl_Johnson</span><span class="st-wait">[ожидает]</span><span class="tm">15:06</span><span class="rm">×</span></div>
+                  <div class="prow"><span>[3] Lance_Vance</span><span class="st-ok">[принят]</span><span class="tm">15:11</span><span class="rm">×</span></div>
+                </div>
+                <div class="pcol rank">
+                  <h6>ПОВЫШЕНИЯ (2)</h6>
+                  <div class="prow"><span>[1] Tony_Montana</span><span class="rk">2 → 3</span><span class="tm">15:04</span><span class="rm">×</span></div>
+                  <div class="prow"><span>[2] Lance_Vance</span><span class="rk">1 → 2</span><span class="tm">15:12</span><span class="rm">×</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:14px" aria-label="Макет вкладки О скрипте">
+            <div class="panel-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>FamLog | by Dimasik.dev</div>
+            <div class="panel-tabs"><span class="ptab">Логи</span><span class="ptab on">О скрипте</span></div>
+            <div class="panel-body">
+              <div class="panel-stat"><b>Разработчик: Dimasik.dev</b></div>
+              <div class="panel-btns"><span class="pbtn">Открыть Website</span><span class="pbtn">Открыть GitHub</span><span class="pbtn">Открыть Blast.hk</span></div>
+            </div>
+          </div>
+          <p class="panel-note">Панель в игре открывается командой <b>/famlog</b>. Вторая вкладка «О скрипте» — кнопки на сайт, GitHub и Blast.hk. Данные на примере.</p>
         </div>
-        <div class="cmd-row">
-          <span class="cmd">/cnnsf<small>открыть / закрыть панель</small></span>
-          <span class="cmd">Ctrl+R<small>перезагрузка скриптов</small></span>
-        </div>
-        <div class="req-chips"><span>MoonLoader 0.26+</span><span>SAMPFUNCS</span><span>mimgui</span><span>encoding</span></div>
-        <p class="panel-note">Записи живут в памяти сессии: после Ctrl+R или перезахода в игру списки очищаются — это осознанно, скрипт ничего не пишет на диск.</p>
-        <div class="about-cta">
-          <a class="btn btn-p" href="https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua" data-dl-file="CNNSFPanel.lua" data-dl-url="https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua" data-dl-id="cnnsf-log"><svg class="ic ic16"><use href="#i-download"></use></svg>Скачать CNNSFPanel.lua</a>
-          <a class="btn btn-g" href="https://github.com/goroladuca-cloud/CNNSFPanel.lua" target="_blank" rel="noopener noreferrer"><svg class="ic ic16"><use href="#i-github"></use></svg>Исходный код</a>
+        <div data-reveal style="--d:.1s">
+          <div class="about-feats">
+            <div class="af"><div class="tile t-lua"><svg class="ic ic20"><use href="#i-send"></use></svg></div><div><b>Лог /faminvite</b><p>Каждый семейный инвайт записывается с ником и временем, до 50 последних записей.</p></div></div>
+            <div class="af"><div class="tile t-exe"><svg class="ic ic20"><use href="#i-up"></use></svg></div><div><b>Лог /famsetrank</b><p>Повышения в семье фиксируются как «с ранга → на ранг» по истории записей.</p></div></div>
+            <div class="af"><div class="tile t-lib"><svg class="ic ic20"><use href="#i-check"></use></svg></div><div><b>Авто-статус «принят»</b><p>По сообщениям чата «принял / принят / вступил» запись сама меняет статус с «ожидает» на «принят».</p></div></div>
+            <div class="af"><div class="tile t-lua"><svg class="ic ic20"><use href="#i-gauge"></use></svg></div><div><b>Счётчики за сессию</b><p>Сверху панели — всего инвайтов и повышений за сессию, удобно для отчётов главе семьи.</p></div></div>
+            <div class="af"><div class="tile t-exe"><svg class="ic ic20"><use href="#i-term"></use></svg></div><div><b>Две вкладки</b><p>«Логи» со списками и очисткой и «О скрипте» с информацией о разработчике.</p></div></div>
+            <div class="af"><div class="tile t-lib"><svg class="ic ic20"><use href="#i-ext"></use></svg></div><div><b>Кнопки-ссылки</b><p>Во вкладке «О скрипте» — кнопки, открывающие сайт, GitHub и Blast.hk в браузере.</p></div></div>
+          </div>
+          <div class="cmd-row">
+            <span class="cmd">/famlog<small>открыть / закрыть панель</small></span>
+            <span class="cmd">Ctrl+R<small>перезагрузка скриптов</small></span>
+          </div>
+          <div class="req-chips"><span>MoonLoader 0.26+</span><span>SAMPFUNCS</span><span>mimgui</span><span>encoding</span></div>
+          <p class="panel-note">Записи хранятся в памяти сессии. Если на твоём сервере команда ранга называется иначе (например /setfamrank), поменяй её в коде — комментарий там уже есть.</p>
+          <div class="about-cta">
+            <a class="btn btn-p" href="https://raw.githubusercontent.com/goroladuca-cloud/FamLog/main/FamLog.lua" data-dl-file="FamLog.lua" data-dl-url="https://raw.githubusercontent.com/goroladuca-cloud/FamLog/main/FamLog.lua" data-dl-id="famlog"><svg class="ic ic16"><use href="#i-download"></use></svg>Скачать FamLog.lua</a>
+            <a class="btn btn-g" href="https://github.com/goroladuca-cloud/FamLog" target="_blank" rel="noopener noreferrer"><svg class="ic ic16"><use href="#i-github"></use></svg>Исходный код</a>
+          </div>
         </div>
       </div>
     </div>
@@ -677,7 +744,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
         </div>
         <div class="a-card a-warn" data-reveal style="--d:.36s">
           <h5><svg class="ic ic14"><use href="#i-alert"></use></svg>Честное предупреждение</h5>
-          <p>CNNSF Log — QoL-логер: он только записывает твои команды и сообщения чата, не вмешивается в трафик игры. Но любое стороннее ПО используй на свой риск — правила серверов могут меняться.</p>
+          <p>Оба логера — QoL: они только записывают твои команды и сообщения чата, не вмешиваются в трафик игры. Но любое стороннее ПО используй на свой риск — правила серверов могут меняться.</p>
         </div>
       </aside>
     </div>
@@ -712,7 +779,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
     <div class="faq-list">
       <div class="faq-item open" data-reveal>
         <button class="faq-q" aria-expanded="true"><span>Это читы? Меня могут забанить?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
-        <div class="faq-a"><div class="faq-a-in"><p>Нет. CNNSF Log — QoL-логер: он только записывает твои же команды /invite и /setrank и сообщения чата, не меняет трафик игры и не даёт преимущества. Но правила серверов о стороннем ПО могут меняться — используй на свой риск и загляни в правила Arizona RP перед установкой.</p></div></div>
+        <div class="faq-a"><div class="faq-a-in"><p>Нет. CNNSF Log и FamLog — QoL-логеры: они только записывают твои же команды и сообщения чата, не меняют трафик игры и не дают преимущества. Но правила серверов о стороннем ПО могут меняться — используй на свой риск и загляни в правила Arizona RP перед установкой.</p></div></div>
       </div>
       <div class="faq-item" data-reveal style="--d:.05s">
         <button class="faq-q" aria-expanded="false"><span>Антивирус ругается на .exe. Это вирус?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
@@ -723,14 +790,18 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
         <div class="faq-a"><div class="faq-a-in"><p>Пройдись по чек-листу: файл лежит в <code>moonloader/</code> (не в подпапке), MoonLoader 0.26+, SAMPFUNCS установлен, игра — чистая GTA SA. Нажми <code>Ctrl+R</code> в игре. Не помогло — открой <code>moonloader/moonloader.log</code>: последняя строка укажет на ошибку. Приложи лог к Issue — так я починю быстрее всего.</p></div></div>
       </div>
       <div class="faq-item" data-reveal style="--d:.15s">
+        <button class="faq-q" aria-expanded="false"><span>FamLog не логирует повышения. Почему?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>На разных серверах команда ранга семьи называется по-разному: <code>/famsetrank</code> или <code>/setfamrank</code>. Открой <code>FamLog.lua</code>, найди строку <code>elseif cmdName == "/famsetrank"</code> и впиши команду своего сервера. Инвайты (<code>/faminvite</code>) при этом работают как есть.</p></div></div>
+      </div>
+      <div class="faq-item" data-reveal style="--d:.2s">
         <button class="faq-q" aria-expanded="false"><span>Как обновить скрипт до новой версии?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
         <div class="faq-a"><div class="faq-a-in"><p>Скачай новый .lua с сайта или из бота и замени старый файл в <code>moonloader/</code>, затем нажми <code>Ctrl+R</code>. Записи панели хранятся в памяти сессии, поэтому после перезагрузки списки начнутся заново. О новых версиях я пишу рассылкой в боте.</p></div></div>
       </div>
-      <div class="faq-item" data-reveal style="--d:.2s">
+      <div class="faq-item" data-reveal style="--d:.25s">
         <button class="faq-q" aria-expanded="false"><span>Работает с Arizona Launcher? А на телефоне?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
         <div class="faq-a"><div class="faq-a-in"><p>С лаунчером — да: путь к игре он показывает в настройках, ставь MoonLoader туда. Мобильная версия Arizona не поддерживается: MoonLoader и SAMPFUNCS существуют только на PC.</p></div></div>
       </div>
-      <div class="faq-item" data-reveal style="--d:.25s">
+      <div class="faq-item" data-reveal style="--d:.3s">
         <button class="faq-q" aria-expanded="false"><span>Как предложить фичу или сообщить о баге?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
         <div class="faq-a"><div class="faq-a-in"><p>Открой Issue в репозитории проекта: опиши шаги, приложи скриншот или <code>moonloader.log</code>. Быстрый вопрос — <a data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer">бот поддержки @beveloperhuck_bot</a>. Pull request'ы с кодом — отдельное спасибо.</p></div></div>
       </div>
@@ -771,14 +842,14 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
       </div>
       <div class="f-col">
         <h5>Разделы</h5>
-        <a href="#catalog">Каталог</a><a href="#about">Скрипт</a><a href="#install">Установка</a><a href="#servers">Серверы</a><a href="#faq">FAQ</a>
+        <a href="#catalog">Каталог</a><a href="#about">Скрипты</a><a href="#install">Установка</a><a href="#servers">Серверы</a><a href="#faq">FAQ</a>
       </div>
       <div class="f-col">
-        <h5>Скрипт</h5>
+        <h5>Скрипты</h5>
         <button data-open-project="cnnsf-log">CNNSF Log</button>
-        <a href="https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua" data-dl-file="CNNSFPanel.lua" data-dl-url="https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua" data-dl-id="cnnsf-log">Скачать .lua</a>
-        <a href="https://github.com/goroladuca-cloud/CNNSFPanel.lua" target="_blank" rel="noopener noreferrer">Репозиторий</a>
-        <a data-gh-issues href="https://github.com/goroladuca-cloud/CNNSFPanel.lua/issues" target="_blank" rel="noopener noreferrer">Сообщить о баге</a>
+        <button data-open-project="famlog">FamLog</button>
+        <a href="https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua" data-dl-file="CNNSFPanel.lua" data-dl-url="https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua" data-dl-id="cnnsf-log">Скачать CNNSF .lua</a>
+        <a href="https://raw.githubusercontent.com/goroladuca-cloud/FamLog/main/FamLog.lua" data-dl-file="FamLog.lua" data-dl-url="https://raw.githubusercontent.com/goroladuca-cloud/FamLog/main/FamLog.lua" data-dl-id="famlog">Скачать FamLog .lua</a>
       </div>
       <div class="f-col">
         <h5>Контакты и ресурсы</h5>
@@ -812,18 +883,25 @@ const TYPE = {
   lib:{label:'LIB', cls:'t-lib'}
 };
 const PROJECTS = [
-  {id:'cnnsf-log',name:'CNNSF Log',type:'lua',icon:'folder',ver:'1.0',d:'2026-11-10',dl:0,stars:0,repo:'CNNSFPanel.lua',
+  {id:'cnnsf-log',name:'CNNSF Log',type:'lua',icon:'folder',ver:'1.0',d:'2026-11-10',dl:0,stars:0,repo:'CNNSFPanel.lua',cmds:2,
    pin:true,live:true,noRel:true,
    fileUrl:'https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua',
-   tag:'Логер для лидеров: пишет каждый /invite и /setrank, ловит принятые инвайты из чата и показывает всё в ImGui-панели.',
+   tag:'Логер для лидеров фракций: пишет каждый /invite и /setrank, ловит принятые инвайты из чата и показывает всё в ImGui-панели.',
    about:'Панель для гос. структур и фракций: перехватывает /invite и /setrank, ведёт списки инвайтов и повышений с ником, временем и статусом, отмечает принятые приглашения по сообщениям чата. Счётчики за сессию, очистка списков в один клик, до 50 записей в каждом списке. Открывается командой /cnnsf. Записи хранятся в памяти сессии и очищаются при перезагрузке скрипта — на диск ничего не пишется.',
    feats:['Лог /invite и /setrank','Статусы: принят / ожидает','Счётчики за сессию','Панель /cnnsf на mimgui','Очистка по одной и целиком','Тёмная ImGui-тема'],
    req:['MoonLoader 0.26+','SAMPFUNCS','mimgui','encoding (lib)'],
    path:'GTA San Andreas/moonloader/CNNSFPanel.lua',file:'CNNSFPanel.lua',size:'9 KB',
-   log:[{v:'1.0',d:'2026-11-10',items:['Первая версия: лог /invite и /setrank','ImGui-панель со статистикой и очисткой','Отметка принятых инвайтов по сообщениям чата']}]}
+   log:[{v:'1.0',d:'2026-11-10',items:['Первая версия: лог /invite и /setrank','ImGui-панель со статистикой и очисткой','Отметка принятых инвайтов по сообщениям чата']}]},
+  {id:'famlog',name:'FamLog',type:'lua',icon:'chat',ver:'1.1',d:'2026-12-05',dl:0,stars:0,repo:'FamLog',cmds:2,
+   live:true,noRel:true,
+   fileUrl:'https://raw.githubusercontent.com/goroladuca-cloud/FamLog/main/FamLog.lua',
+   tag:'Логер для семей: пишет каждый /faminvite и /famsetrank, ловит принятые инвайты из чата и показывает всё в панели с вкладками.',
+   about:'Семейная версия логера: перехватывает /faminvite и /famsetrank, ведёт списки инвайтов и повышений с ником, временем и статусом, отмечает принятые приглашения по сообщениям чата. Две вкладки: «Логи» со счётчиками и очисткой и «О скрипте» с кнопками на сайт, GitHub и Blast.hk. Открывается командой /famlog. До 50 записей в списке, хранятся в памяти сессии.',
+   feats:['Лог /faminvite и /famsetrank','Статусы: принят / ожидает','Вкладки «Логи» и «О скрипте»','Счётчики за сессию','Панель /famlog на mimgui','Кнопки-ссылки на сайт и GitHub'],
+   req:['MoonLoader 0.26+','SAMPFUNCS','mimgui','encoding (lib)'],
+   path:'GTA San Andreas/moonloader/FamLog.lua',file:'FamLog.lua',size:'12 KB',
+   log:[{v:'1.1',d:'2026-12-05',items:['Семейные команды /faminvite и /famsetrank','Вкладка «О скрипте» с кнопками на сайт, GitHub и Blast.hk','Панель /famlog с двумя колонками и очисткой']}]}
 ];
-/* Официальная нумерация Arizona RP (forum.arizona-rp.com, декабрь 2026).
-   Хочешь ровно 32 — удали последнюю строку ['33','Home','wip']. */
 const SERVERS = [
   ['01','Phoenix','ok'],['02','Tucson','ok'],['03','Scottdale','ok'],['04','Chandler','ok'],
   ['05','Brainburg','ok'],['06','Saint Rose','ok'],['07','Mesa','ok'],['08','Red-Rock','ok'],
@@ -836,16 +914,16 @@ const SERVERS = [
   ['33','Home','wip']
 ];
 const COPY = {
-  tree:'GTA San Andreas/\n├─ gta_sa.exe\n├─ dinput8.dll        ← ASI Loader\n├─ MoonLoader.asi\n├─ SAMPFUNCS.asi\n└─ moonloader/\n   ├─ config/\n   ├─ lib/\n   └─ CNNSFPanel.lua  ← твои скрипты здесь',
-  luaPath:'GTA San Andreas/moonloader/CNNSFPanel.lua'
+  tree:'GTA San Andreas/\n├─ gta_sa.exe\n├─ dinput8.dll        ← ASI Loader\n├─ MoonLoader.asi\n├─ SAMPFUNCS.asi\n└─ moonloader/\n   ├─ config/\n   ├─ lib/\n   ├─ CNNSFPanel.lua  ← логер фракций\n   └─ FamLog.lua      ← логер семей',
+  luaPath:'GTA San Andreas/moonloader/FamLog.lua'
 };
 const STEPS = {
   lua:[
     {t:'Подготовь игру',p:'Нужна чистая GTA San Andreas и SAMP 0.3.7. Играешь через Arizona Launcher? Он уже всё установил — просто открой настройки лаунчера и запомни путь к папке игры.'},
     {t:'Поставь MoonLoader и SAMPFUNCS',p:'Скачай MoonLoader 0.26.5 и SAMPFUNCS 5.4.1 с форума Blast.hk и распакуй архивы в корень игры, рядом с gta_sa.exe. Если .asi не подхватываются — добавь Ultimate ASI Loader (dinput8.dll).',code:'tree',codeLabel:'как должна выглядеть папка'},
-    {t:'Скачай .lua с сайта',p:'В каталоге или в разделе «Скрипт» нажми «Скачать» — файл CNNSFPanel.lua сохранится сразу в папку «Загрузки», без переходов на страницу с кодом. Исходники всегда можно посмотреть в репозитории.'},
+    {t:'Скачай .lua с сайта',p:'В каталоге или в разделе «Скрипты» нажми «Скачать» у нужного логера — файл сохранится сразу в папку «Загрузки», без переходов на страницу с кодом. Можно поставить оба: они не конфликтуют.'},
     {t:'Положи скрипт в moonloader/',p:'Скопируй .lua в папку moonloader. Библиотеки mimgui и encoding уже идут в комплекте MoonLoader — ничего доустанавливать не нужно.',code:'luaPath',codeLabel:'пример пути'},
-    {t:'Запусти и проверь',p:'Зайди на любой сервер Arizona: в чате появится сообщение о загрузке скрипта. Панель CNNSF Log открывается командой /cnnsf.',note:'Ctrl+R перезагружает скрипты без выхода из игры. Если скрипт молчит — открой moonloader/moonloader.log: там будет причина.',tone:'ok'}
+    {t:'Запусти и проверь',p:'Зайди на любой сервер Arizona: в чате появится сообщение о загрузке. Панели открываются командами /cnnsf (фракции) и /famlog (семьи).',note:'Ctrl+R перезагружает скрипты без выхода из игры. Если скрипт молчит — открой moonloader/moonloader.log: там будет причина.',tone:'ok'}
   ],
   exe:[
     {t:'Скачай утилиту из Releases',p:'Когда в каталоге появится EXE-утилита, качай файл из Assets последнего релиза на GitHub. Установка не нужна — это портативные программы.'},
@@ -1099,10 +1177,15 @@ function renderSteps(kind){
     +'</div></div>').join('');
   panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
 }
-document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click', ()=>{
-  document.querySelectorAll('.tab').forEach(x=>{ x.classList.remove('on'); x.setAttribute('aria-selected','false'); });
+document.querySelectorAll('[data-tab]').forEach(t=>t.addEventListener('click', ()=>{
+  document.querySelectorAll('[data-tab]').forEach(x=>{ x.classList.remove('on'); x.setAttribute('aria-selected','false'); });
   t.classList.add('on'); t.setAttribute('aria-selected','true');
   renderSteps(t.dataset.tab);
+}));
+document.querySelectorAll('[data-about]').forEach(t=>t.addEventListener('click', ()=>{
+  document.querySelectorAll('[data-about]').forEach(x=>{ x.classList.remove('on'); x.setAttribute('aria-selected','false'); });
+  t.classList.add('on'); t.setAttribute('aria-selected','true');
+  document.querySelectorAll('.about-block').forEach(b=>{ b.hidden = b.id !== 'about-'+t.dataset.about; });
 }));
 $('testDl').addEventListener('click', ()=>{
   saveBlob(new Blob([LUA_CHECK], {type:'text/plain;charset=utf-8'}), 'dimasik_check.lua');
@@ -1191,7 +1274,7 @@ document.querySelectorAll('[data-reveal]').forEach(el=>rio.observe(el));
 (function(){
   const sums = {
     proj:[PROJECTS.length,''],
-    cmds:[2,''],
+    cmds:[PROJECTS.reduce((s,p)=>s+(p.cmds||0),0),''],
     rec:[50,''],
     srv:[SERVERS.length,'']
   };
@@ -1229,9 +1312,9 @@ document.querySelectorAll('.count').forEach(el=>cio.observe(el));
   track.innerHTML += track.innerHTML;
 })();
 const LINES = [
-  [['f','script_name'],['p','('],['s','"CNNSF_Log"'],['p',')']],
-  [['f','script_version'],['p','('],['s','"1.0"'],['p',')']],
-  [['f','script_author'],['p','('],['s','"Dimasik"'],['p',')']],
+  [['f','script_name'],['p','('],['s','"FamLog"'],['p',')']],
+  [['f','script_version'],['p','('],['s','"1.1"'],['p',')']],
+  [['f','script_author'],['p','('],['s','"Dimasik.dev"'],['p',')']],
   [],
   [['k','require'],['p',' '],['s','"lib.moonloader"']],
   [['k','local'],['p',' samp '],['o','='],['p',' '],['f','require'],['p',' '],['s','"lib.samp.events"']],
@@ -1242,12 +1325,12 @@ const LINES = [
   [['p','    '],['f','wait'],['p','('],['n','100'],['p',')']],
   [['p','  '],['k','end']],
   [['p','  '],['f','sampRegisterChatCommand'],['p','(']],
-  [['p','    '],['s','"cnnsf"'],['p',', togglePanel)']],
+  [['p','    '],['s','"famlog"'],['p',', togglePanel)']],
   [['k','end']]
 ];
 const termCode = $('termCode');
 const caret = document.createElement('span'); caret.className = 'caret';
-const OUT_TEXT = '✓ [CNNSF by Dimasik] загружен · /cnnsf';
+const OUT_TEXT = '✓ [FamLog by Dimasik.dev] загружен · /famlog';
 function fillInstant(){
   termCode.innerHTML = '';
   LINES.forEach(line=>{
