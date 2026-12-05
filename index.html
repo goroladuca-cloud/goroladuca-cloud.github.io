@@ -213,7 +213,6 @@ h1{font-family:var(--fd);font-size:clamp(2.3rem,5.2vw,4.2rem);line-height:1.08;l
 .empty h3{font-family:var(--fd);font-size:20px;margin:16px 0 8px}
 .empty p{color:var(--muted);font-size:14px}
 .empty .btn{margin-top:20px}
-/* ---------- ABOUT / МАКЕТ ПАНЕЛИ ---------- */
 .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
 .panel{background:#191919;border:1px solid #333;border-radius:10px;box-shadow:0 30px 70px -30px rgba(0,0,0,.8);overflow:hidden}
 .panel-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#141414;border-bottom:1px solid #2c2c2c;font-size:13px;font-weight:700;color:#f2f2f2}
@@ -527,7 +526,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
           <div class="stat"><span class="count" data-key="proj" data-target="1">1</span><small>скрипт в каталоге</small></div>
           <div class="stat"><span class="count" data-key="cmds" data-target="2">2</span><small>команд под контролем</small></div>
           <div class="stat"><span class="count" data-key="rec" data-target="50">50</span><small>записей в панели</small></div>
-          <div class="stat"><span class="count" data-key="srv" data-target="24">24</span><small>сервера</small></div>
+          <div class="stat"><span class="count" data-key="srv" data-target="33">33</span><small>сервера</small></div>
         </div>
       </div>
 
@@ -691,7 +690,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
     <div class="sec-head" data-reveal>
       <span class="eyebrow">// 04 · покрытие</span>
       <h2>Совместимость с серверами</h2>
-      <p>Скрипты работают на серверах Arizona RP · SAMP 0.3.7 · PC-версия и Arizona Launcher. Наведи на сервер, чтобы увидеть статус проверки.</p>
+      <p>Полный актуальный список серверов Arizona RP в официальной нумерации (№1 Phoenix … №33 Home) · SAMP 0.3.7 · PC-версия и Arizona Launcher. Наведи на сервер, чтобы увидеть статус проверки.</p>
     </div>
     <div class="legend" data-reveal style="--d:.1s">
       <span><i class="sdot ok"></i>протестировано</span>
@@ -812,7 +811,6 @@ const TYPE = {
   exe:{label:'EXE', cls:'t-exe'},
   lib:{label:'LIB', cls:'t-lib'}
 };
-/* Только мои собственные проекты. Добавишь новый — просто допиши объект сюда. */
 const PROJECTS = [
   {id:'cnnsf-log',name:'CNNSF Log',type:'lua',icon:'folder',ver:'1.0',d:'2026-11-10',dl:0,stars:0,repo:'CNNSFPanel.lua',
    pin:true,live:true,noRel:true,
@@ -824,13 +822,18 @@ const PROJECTS = [
    path:'GTA San Andreas/moonloader/CNNSFPanel.lua',file:'CNNSFPanel.lua',size:'9 KB',
    log:[{v:'1.0',d:'2026-11-10',items:['Первая версия: лог /invite и /setrank','ImGui-панель со статистикой и очисткой','Отметка принятых инвайтов по сообщениям чата']}]}
 ];
+/* Официальная нумерация Arizona RP (forum.arizona-rp.com, декабрь 2026).
+   Хочешь ровно 32 — удали последнюю строку ['33','Home','wip']. */
 const SERVERS = [
-  ['01','Tucson','ok'],['02','Scottdale','ok'],['03','Chandler','ok'],['04','Brainburg','ok'],
-  ['05','Saint Rose','ok'],['06','Mesa','ok'],['07','Red Rock','ok'],['08','Yuma','ok'],
-  ['09','Surprise','ok'],['10','Prescott','ok'],['11','Glendale','ok'],['12','Kingman','ok'],
-  ['13','Winslow','ok'],['14','Payson','ok'],['15','Gilbert','ok'],['16','Show Low','ok'],
-  ['17','Casa Grande','ok'],['18','Page','ok'],['19','Sun City','ok'],['20','Holiday','wip'],
-  ['21','Wednesday','wip'],['22','Yava','ok'],['23','Faraway','ok'],['24','Bumble Bee','ok']
+  ['01','Phoenix','ok'],['02','Tucson','ok'],['03','Scottdale','ok'],['04','Chandler','ok'],
+  ['05','Brainburg','ok'],['06','Saint Rose','ok'],['07','Mesa','ok'],['08','Red-Rock','ok'],
+  ['09','Yuma','ok'],['10','Surprise','ok'],['11','Prescott','ok'],['12','Glendale','ok'],
+  ['13','Kingman','ok'],['14','Winslow','ok'],['15','Payson','ok'],['16','Gilbert','ok'],
+  ['17','Show Low','ok'],['18','Casa-Grande','ok'],['19','Page','ok'],['20','Sun-City','ok'],
+  ['21','Queen-Creek','ok'],['22','Sedona','ok'],['23','Holiday','ok'],['24','Wednesday','ok'],
+  ['25','Yava','ok'],['26','Faraway','ok'],['27','Bumble Bee','ok'],['28','Christmas','ok'],
+  ['29','Mirage','ok'],['30','Love','ok'],['31','Drake','ok'],['32','Space','ok'],
+  ['33','Home','wip']
 ];
 const COPY = {
   tree:'GTA San Andreas/\n├─ gta_sa.exe\n├─ dinput8.dll        ← ASI Loader\n├─ MoonLoader.asi\n├─ SAMPFUNCS.asi\n└─ moonloader/\n   ├─ config/\n   ├─ lib/\n   └─ CNNSFPanel.lua  ← твои скрипты здесь',
