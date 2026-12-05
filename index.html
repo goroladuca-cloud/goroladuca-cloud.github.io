@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#140b08">
-<meta name="description" content="Dimasik_31 (goroladuca-cloud) — открытые Lua-скрипты для MoonLoader и EXE-утилиты для Arizona Role Play. Релизы на GitHub, поддержка в Telegram.">
-<title>DIMASIK.DEV — скрипты и EXE для Arizona RP · Dimasik_31</title>
+<meta name="description" content="Dimasik_31 — CNNSF Log: логер /invite и /setrank с ImGui-панелью для Arizona RP. Открытый код, скачивание в один клик, поддержка в Telegram.">
+<title>DIMASIK.DEV — CNNSF Log и скрипты для Arizona RP · Dimasik_31</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23ff6b1a'/><text x='50' y='73' font-size='62' font-family='Arial, sans-serif' font-weight='900' text-anchor='middle' fill='%231a0a05'>D</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +43,6 @@ img,svg{display:block}
 section{scroll-margin-top:calc(var(--nav-h) + 18px);position:relative}
 .grain{position:fixed;inset:-50%;z-index:500;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 8s steps(6) infinite}
 @keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}}
-/* ---------- КНОПКИ / БЕЙДЖИ ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:15px;padding:13px 22px;border-radius:12px;border:1px solid transparent;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
 .btn-p{background:linear-gradient(135deg,var(--amber),var(--ember));color:#2a1204;box-shadow:0 8px 24px -10px rgba(255,107,26,.55)}
@@ -69,7 +68,6 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px);position:relative}
 .sec-head p a{color:var(--cyan);border-bottom:1px dashed rgba(63,214,255,.4)}
 [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s)}
 [data-reveal].in{opacity:1;transform:none}
-/* ---------- NAV ---------- */
 #navbar{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 #navbar.scrolled,#navbar.menu-open{background:rgba(20,11,8,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
 .nav-in{height:var(--nav-h);display:flex;align-items:center;gap:26px}
@@ -96,7 +94,6 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px);position:relative}
 .m-link{font-weight:700;font-size:16px;padding:11px 6px;border-bottom:1px solid var(--line);color:var(--muted)}
 .m-link:hover{color:var(--sand)}
 .mmenu .btn{margin-top:14px}
-/* ---------- HERO ---------- */
 #top{position:relative;min-height:100svh;overflow:hidden;padding:150px 0 300px;background:radial-gradient(1100px 520px at 85% 108%,rgba(255,138,42,.35),transparent 60%),linear-gradient(180deg,#10060e 0%,#22091f 26%,#47122a 48%,#7c1f26 66%,#c2431f 82%,#ff8a2a 100%)}
 .scene{position:absolute;inset:0;pointer-events:none}
 .stars{position:absolute;inset:0}
@@ -133,7 +130,6 @@ h1{font-family:var(--fd);font-size:clamp(2.3rem,5.2vw,4.2rem);line-height:1.08;l
 .stat{border-left:2px solid var(--line2);padding-left:14px}
 .stat .count{font-family:var(--fd);font-size:clamp(1.3rem,2.2vw,1.75rem);color:var(--gold);display:block;line-height:1.2}
 .stat small{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);font-weight:700}
-/* терминал */
 .term{position:relative;background:#1a0e09;border:1px solid var(--line2);border-radius:16px;box-shadow:0 30px 70px -30px rgba(0,0,0,.8),0 0 60px -20px rgba(255,107,26,.25);animation:riseIn .8s .3s cubic-bezier(.2,.7,.3,1) both}
 .term-head{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line)}
 .dot{width:11px;height:11px;border-radius:50%}
@@ -154,20 +150,18 @@ h1{font-family:var(--fd);font-size:clamp(2.3rem,5.2vw,4.2rem);line-height:1.08;l
 .term-chip:hover{border-color:var(--ember);transform:translateY(-3px)}
 .scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;width:42px;height:42px;border:1px solid var(--line2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);animation:hint 2s ease-in-out infinite;background:rgba(20,11,8,.4)}
 @keyframes hint{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
-/* ---------- MARQUEE ---------- */
 .marquee{background:#1d0d09;border-block:1px solid var(--line);overflow:hidden;padding:14px 0}
 .mq-track{display:inline-flex;white-space:nowrap;animation:mq 30s linear infinite;will-change:transform}
 .marquee:hover .mq-track{animation-play-state:paused}
 .mq-item{font-family:var(--fm);font-size:12.5px;letter-spacing:2px;color:var(--dim);padding:0 22px;display:inline-flex;align-items:center;gap:22px}
 .mq-item::after{content:"✦";color:var(--ember)}
 @keyframes mq{to{transform:translateX(-50%)}}
-/* ---------- СЕКЦИИ ---------- */
 .sec{padding:110px 0}
 #catalog{background:radial-gradient(800px 400px at 8% 0%,rgba(255,107,26,.09),transparent 60%),radial-gradient(700px 420px at 96% 30%,rgba(63,214,255,.06),transparent 60%),var(--bg0)}
+#about{background:radial-gradient(800px 420px at 90% 0%,rgba(63,214,255,.06),transparent 60%),radial-gradient(700px 400px at 5% 90%,rgba(164,227,74,.05),transparent 60%),var(--bg1)}
 #install{background:radial-gradient(800px 420px at 90% 10%,rgba(255,95,168,.07),transparent 60%),radial-gradient(700px 400px at 5% 80%,rgba(63,214,255,.06),transparent 60%),var(--bg1)}
 #servers{background:radial-gradient(800px 400px at 50% 0%,rgba(164,227,74,.06),transparent 60%),var(--bg0)}
 #faq{background:radial-gradient(800px 420px at 10% 20%,rgba(255,200,87,.06),transparent 60%),var(--bg1)}
-/* ---------- КАТАЛОГ ---------- */
 .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
 .search{position:relative;flex:1;min-width:230px}
 .search .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--dim);width:17px;height:17px;pointer-events:none}
@@ -219,7 +213,39 @@ h1{font-family:var(--fd);font-size:clamp(2.3rem,5.2vw,4.2rem);line-height:1.08;l
 .empty h3{font-family:var(--fd);font-size:20px;margin:16px 0 8px}
 .empty p{color:var(--muted);font-size:14px}
 .empty .btn{margin-top:20px}
-/* ---------- УСТАНОВКА ---------- */
+/* ---------- ABOUT / МАКЕТ ПАНЕЛИ ---------- */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.panel{background:#191919;border:1px solid #333;border-radius:10px;box-shadow:0 30px 70px -30px rgba(0,0,0,.8);overflow:hidden}
+.panel-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#141414;border-bottom:1px solid #2c2c2c;font-size:13px;font-weight:700;color:#f2f2f2}
+.panel-head .dot{width:10px;height:10px}
+.panel-body{padding:14px 16px}
+.panel-stat{display:flex;align-items:center;gap:14px;font-size:12.5px;margin-bottom:10px;flex-wrap:wrap}
+.panel-stat b{color:#4de64d;font-weight:700}
+.panel-stat span{color:#8a8a8a}
+.panel-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pbtn{background:#262626;border:1px solid #333;color:#e8e8e8;font-size:11.5px;font-weight:600;padding:7px 12px;border-radius:6px}
+.panel-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcol{background:#141414;border:1px solid #2c2c2c;border-radius:8px;padding:10px}
+.pcol h6{font-size:11.5px;font-weight:800;margin-bottom:8px}
+.pcol.inv h6{color:#80ccff}
+.pcol.rank h6{color:#ffcc4d}
+.prow{display:flex;align-items:center;gap:6px;font-size:11px;color:#d9d9d9;padding:5px 0;border-bottom:1px solid #222}
+.prow:last-child{border-bottom:none}
+.prow .st-ok{color:#4de64d}
+.prow .st-wait{color:#e6e64d}
+.prow .tm{color:#7a7a7a;margin-left:auto}
+.prow .rm{color:#666;font-weight:700}
+.prow .rk{color:#80ccff}
+.panel-note{font-size:11.5px;color:var(--dim);margin-top:12px}
+.about-feats{display:flex;flex-direction:column;gap:12px;margin:18px 0}
+.af{display:flex;gap:12px;align-items:flex-start}
+.af .tile{width:40px;height:40px}
+.af b{display:block;font-size:14.5px;margin-bottom:2px}
+.af p{font-size:13px;color:var(--muted);line-height:1.55}
+.cmd-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.cmd{font-family:var(--fm);font-size:12px;color:#ffd98f;background:#170c08;border:1px solid var(--line);padding:8px 12px;border-radius:8px}
+.cmd small{color:var(--dim);font-family:var(--fb);margin-left:6px}
+.about-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .tabs{display:inline-flex;background:var(--sur);border:1px solid var(--line);border-radius:13px;padding:4px;gap:4px;margin-bottom:34px}
 .tab{padding:10px 20px;border-radius:9px;font-weight:800;font-size:14px;color:var(--muted);transition:.25s;display:inline-flex;align-items:center;gap:8px}
 .tab.on{background:linear-gradient(135deg,var(--amber),var(--ember));color:#2a1204;box-shadow:0 6px 16px -6px rgba(255,107,26,.5)}
@@ -255,7 +281,6 @@ h1{font-family:var(--fd);font-size:clamp(2.3rem,5.2vw,4.2rem);line-height:1.08;l
 .a-warn{border-color:rgba(255,200,87,.35);background:rgba(255,200,87,.05)}
 .a-warn h5{color:var(--warn)}
 .a-warn p{font-size:13px;color:var(--muted);line-height:1.65}
-/* ---------- СЕРВЕРЫ ---------- */
 .legend{display:flex;gap:20px;font-family:var(--fm);font-size:12px;color:var(--muted);margin-bottom:20px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .sdot{width:8px;height:8px;border-radius:50%;flex:none}
@@ -269,7 +294,6 @@ h1{font-family:var(--fd);font-size:clamp(2.3rem,5.2vw,4.2rem);line-height:1.08;l
 .srv .sdot{margin-left:auto}
 .srv-note{margin-top:20px;font-size:13.5px;color:var(--dim)}
 .srv-note a{color:var(--cyan);border-bottom:1px dashed rgba(63,214,255,.4)}
-/* ---------- FAQ ---------- */
 .faq-list{max-width:860px}
 .faq-item{background:var(--sur);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:border-color .3s}
 .faq-item.open{border-color:var(--line2)}
@@ -283,7 +307,6 @@ h1{font-family:var(--fd);font-size:clamp(2.3rem,5.2vw,4.2rem);line-height:1.08;l
 .faq-a-in p{padding:0 20px 18px;color:var(--muted);font-size:14.5px;line-height:1.75}
 .faq-a-in code{font-family:var(--fm);font-size:12.5px;background:#170c08;color:var(--gold);padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
 .faq-a-in a{color:var(--cyan);border-bottom:1px dashed rgba(63,214,255,.4)}
-/* ---------- CTA ---------- */
 .cta{border:1px solid transparent;border-radius:20px;background:linear-gradient(#241410,#241410) padding-box,linear-gradient(120deg,var(--ember),var(--magenta),var(--cyan)) border-box;padding:36px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 .cta-sun{color:var(--gold);animation:spin 24s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -291,7 +314,6 @@ h1{font-family:var(--fd);font-size:clamp(2.3rem,5.2vw,4.2rem);line-height:1.08;l
 .cta h3{font-family:var(--fd);font-size:clamp(1.3rem,2.4vw,1.7rem);letter-spacing:.5px;margin-bottom:8px}
 .cta p{color:var(--muted);font-size:14.5px;max-width:520px}
 .cta-btns{display:flex;gap:12px;flex-wrap:wrap}
-/* ---------- FOOTER ---------- */
 footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
 .f-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.2fr;gap:40px}
 .f-brand p{color:var(--dim);font-size:13.5px;margin:16px 0 18px;max-width:300px}
@@ -301,7 +323,6 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
 .f-col a:hover,.f-col button:hover{color:var(--gold);transform:translateX(3px)}
 .f-bottom{border-top:1px solid var(--line);margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
 .f-bottom p{max-width:640px;line-height:1.6}
-/* ---------- DRAWER ---------- */
 #drawerOverlay{position:fixed;inset:0;z-index:200;background:rgba(10,4,3,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s}
 #drawerOverlay.open{opacity:1;pointer-events:auto}
 #drawer{position:fixed;top:0;right:0;bottom:0;z-index:210;width:min(560px,100%);background:#1e110b;border-left:1px solid var(--line2);display:flex;flex-direction:column;transform:translateX(103%);transition:transform .45s cubic-bezier(.22,.9,.3,1);box-shadow:-30px 0 80px rgba(0,0,0,.5)}
@@ -345,7 +366,6 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
 .dr-note a{color:var(--cyan)}
 .dr-foot{display:flex;gap:12px;padding:16px 24px;border-top:1px solid var(--line);background:#1a0e09}
 .dr-foot .btn-p{flex:1}
-/* ---------- TOASTS / BACKTOP ---------- */
 #toasts{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
 .toast{display:flex;align-items:center;gap:10px;background:rgba(36,20,16,.96);border:1px solid var(--line2);border-radius:12px;padding:12px 18px;font-size:13.5px;font-weight:700;box-shadow:0 16px 40px -12px rgba(0,0,0,.7);opacity:0;transform:translateY(12px);transition:.3s;max-width:90vw}
 .toast.show{opacity:1;transform:none}
@@ -354,12 +374,12 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
 #backTop.show{opacity:1;pointer-events:auto;transform:none}
 #backTop:hover{background:linear-gradient(135deg,var(--amber),var(--ember));color:#2a1204}
 .noscript{padding:100px 20px 20px;text-align:center;color:var(--warn);font-weight:700}
-/* ---------- ADAPTIVE ---------- */
 @media (max-width:1080px){
   .install-grid{grid-template-columns:1fr}
   .aside{position:static;display:grid;grid-template-columns:1fr 1fr;align-items:start}
   .a-warn{grid-column:1/-1}
   .f-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr}
 }
 @media (max-width:980px){
   .nav-links,.nav-gh,.nav-support{display:none}
@@ -387,6 +407,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
   .heat{bottom:140px}
   #top{padding-bottom:220px}
   .dr-feats{grid-template-columns:1fr}
+  .panel-cols{grid-template-columns:1fr}
   #backTop{right:14px;bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -397,7 +418,6 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
 </head>
 <body>
 
-<!-- SVG-спрайт иконок -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-cactus" viewBox="0 0 24 24"><path d="M12 22V4M12 13H8a2 2 0 0 1-2-2V8M12 10h4a2 2 0 0 0 2-2V6M7 22h10"/></symbol>
   <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
@@ -437,7 +457,6 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
 
 <div class="grain" aria-hidden="true"></div>
 
-<!-- NAV -->
 <nav id="navbar">
   <div class="container nav-in">
     <a class="logo" href="#top" aria-label="DIMASIK.DEV — на главную">
@@ -446,6 +465,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
     </a>
     <div class="nav-links">
       <a class="nav-link" data-sec="catalog" href="#catalog">Каталог</a>
+      <a class="nav-link" data-sec="about" href="#about">Скрипт</a>
       <a class="nav-link" data-sec="install" href="#install">Установка</a>
       <a class="nav-link" data-sec="servers" href="#servers">Серверы</a>
       <a class="nav-link" data-sec="faq" href="#faq">FAQ</a>
@@ -461,6 +481,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
   <div id="navProgress"></div>
   <div id="mobileMenu" class="mmenu">
     <a class="m-link" href="#catalog">Каталог</a>
+    <a class="m-link" href="#about">Скрипт</a>
     <a class="m-link" href="#install">Установка</a>
     <a class="m-link" href="#servers">Серверы</a>
     <a class="m-link" href="#faq">FAQ</a>
@@ -470,7 +491,6 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
   </div>
 </nav>
 
-<!-- HERO -->
 <header id="top">
   <div class="scene" aria-hidden="true">
     <div class="stars plx" id="stars" data-speed="0.05"></div>
@@ -493,20 +513,20 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
       <div class="hero-copy">
         <span class="hero-eyebrow"><svg class="ic"><use href="#i-sun"></use></svg>Dimasik_31 · open-source · GitHub</span>
         <h1>Скрипты и EXE<br>для <span class="grad">Arizona&nbsp;RP</span></h1>
-        <p class="hero-sub"><b>Lua-скрипты для MoonLoader</b> и утилиты для Windows от <b>Dimasik_31</b>: логеры для фракций, HUD, биндеры отыгровок и трекеры зарплаты. Открытый код и установка за пару минут — качай прямо с сайта, вопросы — в бота поддержки.</p>
+        <p class="hero-sub"><b>CNNSF Log</b> — логер для лидеров фракций: каждый <b>/invite</b> и <b>/setrank</b> под контролем, статусы инвайтов и ImGui-панель по команде <b>/cnnsf</b>. Открытый код, скачивание в один клик, поддержка в Telegram.</p>
         <div class="hero-chips">
           <span class="hchip"><i style="background:var(--cyan)"></i>SAMP 0.3.7</span>
           <span class="hchip"><i style="background:var(--acid)"></i>MoonLoader 0.26</span>
           <span class="hchip"><i style="background:var(--gold)"></i>MIT License</span>
         </div>
         <div class="hero-cta">
-          <a class="btn btn-p" href="#catalog">Смотреть каталог<svg class="ic ic16"><use href="#i-right"></use></svg></a>
+          <a class="btn btn-p" href="#about">О скрипте<svg class="ic ic16"><use href="#i-right"></use></svg></a>
           <a class="btn btn-g" data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer"><svg class="ic ic16"><use href="#i-send"></use></svg>Бот поддержки</a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><span class="count" data-key="dl" data-target="90050" data-suffix="+">90 050+</span><small>загрузок</small></div>
-          <div class="stat"><span class="count" data-key="stars" data-target="2034">2 034</span><small>звёзд GitHub</small></div>
-          <div class="stat"><span class="count" data-key="proj" data-target="9">9</span><small>проектов</small></div>
+          <div class="stat"><span class="count" data-key="proj" data-target="1">1</span><small>скрипт в каталоге</small></div>
+          <div class="stat"><span class="count" data-key="cmds" data-target="2">2</span><small>команд под контролем</small></div>
+          <div class="stat"><span class="count" data-key="rec" data-target="50">50</span><small>записей в панели</small></div>
           <div class="stat"><span class="count" data-key="srv" data-target="24">24</span><small>сервера</small></div>
         </div>
       </div>
@@ -534,7 +554,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
   </div>
 </div>
 
-<noscript><div class="noscript">Включи JavaScript — каталог, фильтры и релизы живут на нём 🌵</div></noscript>
+<noscript><div class="noscript">Включи JavaScript — каталог и скачивание живут на нём 🌵</div></noscript>
 
 <main>
 <!-- КАТАЛОГ -->
@@ -543,12 +563,12 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
     <div class="sec-head" data-reveal>
       <span class="eyebrow">// 01 · релизы</span>
       <h2>Каталог проектов</h2>
-      <p>Проекты живут на GitHub: открытый код и changelog к каждой версии. Карточка с меткой <b style="color:var(--acid)">live</b> — уже в репозитории, <b>demo</b> — шаблон под будущий релиз.</p>
+      <p>Только мои собственные разработки: открытый код на GitHub, честный changelog и скачивание в один клик. Сейчас в каталоге один живой скрипт — зато свой.</p>
     </div>
     <div class="toolbar" data-reveal style="--d:.1s">
       <div class="search">
         <svg class="ic"><use href="#i-search"></use></svg>
-        <input id="searchInp" type="text" placeholder="Поиск: cnnsf, логер, биндер, лаунчер…" aria-label="Поиск по каталогу" autocomplete="off">
+        <input id="searchInp" type="text" placeholder="Поиск: cnnsf, логер, invite…" aria-label="Поиск по каталогу" autocomplete="off">
         <button id="searchClear" aria-label="Очистить поиск"><svg class="ic ic16"><use href="#i-x"></use></svg></button>
       </div>
       <div class="chips" id="typeChips" role="group" aria-label="Фильтр по типу"></div>
@@ -558,7 +578,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
         <option value="az">По алфавиту</option>
       </select>
     </div>
-    <div class="cat-count" data-reveal style="--d:.15s">Показано <b id="catCount">9 из 9</b> · «Скачать» сохраняет файл сразу, клик по карточке открывает детали</div>
+    <div class="cat-count" data-reveal style="--d:.15s">Показано <b id="catCount">1 из 1</b> · «Скачать» сохраняет файл сразу, клик по карточке открывает детали</div>
     <div class="cards" id="cardsGrid"></div>
     <div class="empty" id="emptyState" hidden>
       <svg class="ic"><use href="#i-cactus"></use></svg>
@@ -569,11 +589,67 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
   </div>
 </section>
 
+<!-- О СКРИПТЕ -->
+<section id="about" class="sec">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">// 02 · cnnsf log</span>
+      <h2>CNNSF Log — контроль фракции</h2>
+      <p>Скрипт для лидеров и старшего состава: он запоминает каждый твой <b>/invite</b> и <b>/setrank</b>, сам отмечает принятые инвайты по сообщениям чата и показывает всё в аккуратной ImGui-панели. Больше не нужно держать историю повышений в голове или в блокноте.</p>
+    </div>
+    <div class="about-grid">
+      <div data-reveal>
+        <div class="panel" aria-label="Макет панели CNNSF Log">
+          <div class="panel-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>CNNSF Log | by Dimasik</div>
+          <div class="panel-body">
+            <div class="panel-stat"><b>Статистика</b><span>Всего инвайтов: 12&nbsp;&nbsp;|&nbsp;&nbsp;Всего повышений: 5</span></div>
+            <div class="panel-btns"><span class="pbtn">Очистить инвайты</span><span class="pbtn">Очистить повышения</span><span class="pbtn">Очистить всё</span></div>
+            <div class="panel-cols">
+              <div class="pcol inv">
+                <h6>ИНВАЙТЫ (3)</h6>
+                <div class="prow"><span>[1] Ivan_Petrov</span><span class="st-ok">[принят]</span><span class="tm">14:02</span><span class="rm">×</span></div>
+                <div class="prow"><span>[2] Marco_Vercetti</span><span class="st-wait">[ожидает]</span><span class="tm">14:05</span><span class="rm">×</span></div>
+                <div class="prow"><span>[3] Anna_Smirnova</span><span class="st-ok">[принят]</span><span class="tm">14:11</span><span class="rm">×</span></div>
+              </div>
+              <div class="pcol rank">
+                <h6>ПОВЫШЕНИЯ (2)</h6>
+                <div class="prow"><span>[1] Ivan_Petrov</span><span class="rk">3 → 4</span><span class="tm">14:03</span><span class="rm">×</span></div>
+                <div class="prow"><span>[2] Anna_Smirnova</span><span class="rk">1 → 2</span><span class="tm">14:12</span><span class="rm">×</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="panel-note">Так выглядит панель в игре (команда <b>/cnnsf</b>). Данные на примере — у тебя будут твои ники и время.</p>
+      </div>
+      <div data-reveal style="--d:.1s">
+        <div class="about-feats">
+          <div class="af"><div class="tile t-lua"><svg class="ic ic20"><use href="#i-send"></use></svg></div><div><b>Лог /invite</b><p>Каждый инвайт записывается с ником игрока и точным временем. Список хранит до 50 последних записей.</p></div></div>
+          <div class="af"><div class="tile t-exe"><svg class="ic ic20"><use href="#i-up"></use></svg></div><div><b>Лог /setrank</b><p>Повышения и понижения фиксируются как «с ранга → на ранг»: скрипт сам находит предыдущий ранг игрока по истории.</p></div></div>
+          <div class="af"><div class="tile t-lib"><svg class="ic ic20"><use href="#i-check"></use></svg></div><div><b>Авто-статус «принят»</b><p>Когда в чате появляется сообщение о принятии инвайта («принял», «принят», «вступил»), запись сама меняет статус с «ожидает» на «принят».</p></div></div>
+          <div class="af"><div class="tile t-lua"><svg class="ic ic20"><use href="#i-gauge"></use></svg></div><div><b>Счётчики за сессию</b><p>Сверху панели — сколько всего инвайтов и повышений ты сделал за сессию. Удобно для отчётов лидеру.</p></div></div>
+          <div class="af"><div class="tile t-exe"><svg class="ic ic20"><use href="#i-x"></use></svg></div><div><b>Гибкая очистка</b><p>Удаление записи по одной (×), очистка только инвайтов, только повышений или всего сразу.</p></div></div>
+          <div class="af"><div class="tile t-lib"><svg class="ic ic20"><use href="#i-term"></use></svg></div><div><b>Панель /cnnsf</b><p>Тёмная ImGui-тема со скруглениями, две колонки, курсор показывается только когда панель открыта. Ничего не мешает игре.</p></div></div>
+        </div>
+        <div class="cmd-row">
+          <span class="cmd">/cnnsf<small>открыть / закрыть панель</small></span>
+          <span class="cmd">Ctrl+R<small>перезагрузка скриптов</small></span>
+        </div>
+        <div class="req-chips"><span>MoonLoader 0.26+</span><span>SAMPFUNCS</span><span>mimgui</span><span>encoding</span></div>
+        <p class="panel-note">Записи живут в памяти сессии: после Ctrl+R или перезахода в игру списки очищаются — это осознанно, скрипт ничего не пишет на диск.</p>
+        <div class="about-cta">
+          <a class="btn btn-p" href="https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua" data-dl-file="CNNSFPanel.lua" data-dl-url="https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua" data-dl-id="cnnsf-log"><svg class="ic ic16"><use href="#i-download"></use></svg>Скачать CNNSFPanel.lua</a>
+          <a class="btn btn-g" href="https://github.com/goroladuca-cloud/CNNSFPanel.lua" target="_blank" rel="noopener noreferrer"><svg class="ic ic16"><use href="#i-github"></use></svg>Исходный код</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- УСТАНОВКА -->
 <section id="install" class="sec">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="eyebrow">// 02 · гайд</span>
+      <span class="eyebrow">// 03 · гайд</span>
       <h2>Установка за пять минут</h2>
       <p>От чистой игры до работающего скрипта — без магии и танцев с бубном. Выбери, что ставишь: Lua-скрипт или EXE-утилиту.</p>
     </div>
@@ -602,7 +678,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
         </div>
         <div class="a-card a-warn" data-reveal style="--d:.36s">
           <h5><svg class="ic ic14"><use href="#i-alert"></use></svg>Честное предупреждение</h5>
-          <p>Здесь только QoL-инструменты: логеры, HUD, биндеры, трекеры. Никаких читов и вмешательства в трафик игры. Но любое стороннее ПО используй на свой риск — правила серверов могут меняться.</p>
+          <p>CNNSF Log — QoL-логер: он только записывает твои команды и сообщения чата, не вмешивается в трафик игры. Но любое стороннее ПО используй на свой риск — правила серверов могут меняться.</p>
         </div>
       </aside>
     </div>
@@ -613,7 +689,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
 <section id="servers" class="sec">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="eyebrow">// 03 · покрытие</span>
+      <span class="eyebrow">// 04 · покрытие</span>
       <h2>Совместимость с серверами</h2>
       <p>Скрипты работают на серверах Arizona RP · SAMP 0.3.7 · PC-версия и Arizona Launcher. Наведи на сервер, чтобы увидеть статус проверки.</p>
     </div>
@@ -630,14 +706,14 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
 <section id="faq" class="sec">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="eyebrow">// 04 · faq</span>
+      <span class="eyebrow">// 05 · faq</span>
       <h2>Вопросы из пустыни</h2>
       <p>Самое частое из Issues и лички. Если ответа нет — пиши в <a data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer">бота поддержки @beveloperhuck_bot</a>.</p>
     </div>
     <div class="faq-list">
       <div class="faq-item open" data-reveal>
         <button class="faq-q" aria-expanded="true"><span>Это читы? Меня могут забанить?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
-        <div class="faq-a"><div class="faq-a-in"><p>Нет. В каталоге только QoL-инструменты: логеры, HUD, биндеры отыгровок, трекеры зарплаты. Они не меняют трафик игры и не дают игрового преимущества. Но правила серверов о стороннем ПО могут меняться — используй на свой риск и загляни в правила Arizona RP перед установкой.</p></div></div>
+        <div class="faq-a"><div class="faq-a-in"><p>Нет. CNNSF Log — QoL-логер: он только записывает твои же команды /invite и /setrank и сообщения чата, не меняет трафик игры и не даёт преимущества. Но правила серверов о стороннем ПО могут меняться — используй на свой риск и загляни в правила Arizona RP перед установкой.</p></div></div>
       </div>
       <div class="faq-item" data-reveal style="--d:.05s">
         <button class="faq-q" aria-expanded="false"><span>Антивирус ругается на .exe. Это вирус?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
@@ -649,7 +725,7 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
       </div>
       <div class="faq-item" data-reveal style="--d:.15s">
         <button class="faq-q" aria-expanded="false"><span>Как обновить скрипт до новой версии?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
-        <div class="faq-a"><div class="faq-a-in"><p>Скачай новый .lua с сайта и замени старый файл — конфиги в <code>moonloader/config/</code> сохранятся. Подпишись на релизы через <code>Watch → Custom → Releases</code> на GitHub, чтобы не пропустить обновления.</p></div></div>
+        <div class="faq-a"><div class="faq-a-in"><p>Скачай новый .lua с сайта или из бота и замени старый файл в <code>moonloader/</code>, затем нажми <code>Ctrl+R</code>. Записи панели хранятся в памяти сессии, поэтому после перезагрузки списки начнутся заново. О новых версиях я пишу рассылкой в боте.</p></div></div>
       </div>
       <div class="faq-item" data-reveal style="--d:.2s">
         <button class="faq-q" aria-expanded="false"><span>Работает с Arizona Launcher? А на телефоне?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
@@ -681,7 +757,6 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
 </section>
 </main>
 
-<!-- FOOTER -->
 <footer>
   <div class="container">
     <div class="f-grid">
@@ -697,22 +772,21 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
       </div>
       <div class="f-col">
         <h5>Разделы</h5>
-        <a href="#catalog">Каталог</a><a href="#install">Установка</a><a href="#servers">Серверы</a><a href="#faq">FAQ</a>
+        <a href="#catalog">Каталог</a><a href="#about">Скрипт</a><a href="#install">Установка</a><a href="#servers">Серверы</a><a href="#faq">FAQ</a>
       </div>
       <div class="f-col">
-        <h5>Проекты</h5>
+        <h5>Скрипт</h5>
         <button data-open-project="cnnsf-log">CNNSF Log</button>
-        <button data-open-project="sunset-hud">Sunset HUD</button>
-        <button data-open-project="desert-binder">Desert Binder</button>
-        <button data-open-project="cactus-launcher">Cactus Launcher</button>
+        <a href="https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua" data-dl-file="CNNSFPanel.lua" data-dl-url="https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua" data-dl-id="cnnsf-log">Скачать .lua</a>
+        <a href="https://github.com/goroladuca-cloud/CNNSFPanel.lua" target="_blank" rel="noopener noreferrer">Репозиторий</a>
+        <a data-gh-issues href="https://github.com/goroladuca-cloud/CNNSFPanel.lua/issues" target="_blank" rel="noopener noreferrer">Сообщить о баге</a>
       </div>
       <div class="f-col">
         <h5>Контакты и ресурсы</h5>
         <a data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer">Бот поддержки · Telegram</a>
         <a data-blast-link href="https://www.blast.hk/members/611206/" target="_blank" rel="noopener noreferrer">Blast.hk · Dimasik_31</a>
         <a data-gh-repos href="https://github.com/goroladuca-cloud?tab=repositories" target="_blank" rel="noopener noreferrer">Все репозитории</a>
-        <a href="https://github.com/goroladuca-cloud/CNNSFPanel.lua" target="_blank" rel="noopener noreferrer">CNNSFPanel.lua</a>
-        <a data-gh-issues href="https://github.com/goroladuca-cloud/CNNSFPanel.lua/issues" target="_blank" rel="noopener noreferrer">Сообщить о баге</a>
+        <a href="https://www.blast.hk/" target="_blank" rel="noopener noreferrer">Blast.hk — MoonLoader</a>
       </div>
     </div>
     <div class="f-bottom">
@@ -730,99 +804,25 @@ footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
 <script>
 (function(){
 'use strict';
-/* ================= ДАННЫЕ ================= */
-const GH_USER = 'goroladuca-cloud';                       // твой GitHub
-const TG_BOT = 'https://t.me/beveloperhuck_bot';          // бот поддержки
-const BLAST_PROFILE = 'https://www.blast.hk/members/611206/'; // профиль Blast.hk
+const GH_USER = 'goroladuca-cloud';
+const TG_BOT = 'https://t.me/beveloperhuck_bot';
+const BLAST_PROFILE = 'https://www.blast.hk/members/611206/';
 const TYPE = {
   lua:{label:'LUA', cls:'t-lua'},
   exe:{label:'EXE', cls:'t-exe'},
   lib:{label:'LIB', cls:'t-lib'}
 };
+/* Только мои собственные проекты. Добавишь новый — просто допиши объект сюда. */
 const PROJECTS = [
-  /* ★ ТВОЙ РЕАЛЬНЫЙ ПРОЕКТ — файл скачивается прямо с сайта */
   {id:'cnnsf-log',name:'CNNSF Log',type:'lua',icon:'folder',ver:'1.0',d:'2026-11-10',dl:0,stars:0,repo:'CNNSFPanel.lua',
    pin:true,live:true,noRel:true,
    fileUrl:'https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua',
    tag:'Логер для лидеров: пишет каждый /invite и /setrank, ловит принятые инвайты из чата и показывает всё в ImGui-панели.',
-   about:'Панель для гос. структур: перехватывает /invite и /setrank, ведёт списки инвайтов и повышений с ником, временем и статусом, отмечает принятые приглашения по сообщениям чата. Статистика за сессию, очистка списков в один клик. Открывается командой /cnnsf.',
-   feats:['Лог /invite и /setrank','Статусы: принят / ожидает','Счётчики за сессию','Панель /cnnsf на mimgui'],
+   about:'Панель для гос. структур и фракций: перехватывает /invite и /setrank, ведёт списки инвайтов и повышений с ником, временем и статусом, отмечает принятые приглашения по сообщениям чата. Счётчики за сессию, очистка списков в один клик, до 50 записей в каждом списке. Открывается командой /cnnsf. Записи хранятся в памяти сессии и очищаются при перезагрузке скрипта — на диск ничего не пишется.',
+   feats:['Лог /invite и /setrank','Статусы: принят / ожидает','Счётчики за сессию','Панель /cnnsf на mimgui','Очистка по одной и целиком','Тёмная ImGui-тема'],
    req:['MoonLoader 0.26+','SAMPFUNCS','mimgui','encoding (lib)'],
    path:'GTA San Andreas/moonloader/CNNSFPanel.lua',file:'CNNSFPanel.lua',size:'9 KB',
-   log:[{v:'1.0',d:'2026-11-10',items:['Первая версия: лог /invite и /setrank','ImGui-панель со статистикой и очисткой','Отметка принятых инвайтов по сообщениям чата']}]},
-  /* ↓ demo-карточки: шаблоны под будущие проекты. Создашь репозиторий — убери demo:true */
-  {id:'sunset-hud',name:'Sunset HUD',type:'lua',icon:'gauge',ver:'2.4.1',d:'2026-12-03',dl:18400,stars:412,repo:'sunset-hud',demo:true,
-   tag:'Кастомный HUD: спидометр, топливо, payday-таймер и пинг в одном лёгком оверлее.',
-   about:'Лёгкий оверлей на mimgui: всё, что нужно в рейсе — скорость, топливо, деньги на руках, таймер до payday и сетевая статистика. Перетаскивай виджеты мышью, темы переключаются на лету, позиции сохраняются в конфиг.',
-   feats:['Спидометр и одометр','Таймер до payday','Пинг / FPS / потери','Темы и drag&drop виджетов'],
-   req:['MoonLoader 0.26+','SAMPFUNCS 5.4.1','mimgui'],
-   path:'GTA San Andreas/moonloader/sunset_hud.lua',file:'sunset_hud.lua',size:'84 KB',sha:'f3a9c2e8b1d47a05',
-   log:[{v:'2.4.1',d:'2026-12-03',items:['Починил мерцание спидометра на Chandler и Mesa','Позиции виджетов сохраняются между сессиями','Снизил нагрузку на кадр в 2 раза']},
-        {v:'2.4.0',d:'2026-11-21',items:['Тема «Mesa Night» и настройка прозрачности','Таймер payday с уведомлением в чат']}]},
-  {id:'desert-binder',name:'Desert Binder',type:'lua',icon:'keys',ver:'3.1.0',d:'2026-11-28',dl:12950,stars:356,repo:'desert-binder',demo:true,
-   tag:'Биндер отыгровок и команд: /me, /do, /todo, хоткеи и профили под каждую фракцию.',
-   about:'Менеджер отыгровок для RP: собирай цепочки /me, /do, /todo с задержками, вешай на хоткеи, держи отдельные профили под фракции. Экспорт в JSON — делись сборкой с друзьями.',
-   feats:['Профили фракций','Хоткеи без конфликтов','Импорт / экспорт JSON','Задержки между строками'],
-   req:['MoonLoader 0.26+','SAMPFUNCS 5.4.1','mimgui'],
-   path:'GTA San Andreas/moonloader/desert_binder.lua',file:'desert_binder.lua',size:'122 KB',sha:'9c41e7a2d8b3f610',
-   log:[{v:'3.1.0',d:'2026-11-28',items:['Профили под фракции с быстрым переключением','Импорт/экспорт биндов в JSON','Защита от двойного срабатывания хоткеев']},
-        {v:'3.0.2',d:'2026-11-02',items:['Фикс краша при пустом конфиге','Поддержка mimgui 1.8']}]},
-  {id:'payday-tracker',name:'Payday Tracker',type:'lua',icon:'coins',ver:'1.8.2',d:'2026-11-15',dl:9800,stars:201,repo:'payday-tracker',demo:true,
-   tag:'Считает зарплату за сессию, ведёт историю payday и напоминает, когда пора на работу.',
-   about:'Считает каждое поступление зарплаты, показывает доход за час и за сессию, строит историю по дням и выгружает CSV. Напомнит, что до payday пять минут — успеешь доехать.',
-   feats:['История по дням','Экспорт в CSV','Уведомления в чат','Виджет дохода за час'],
-   req:['MoonLoader 0.26+','SAMPFUNCS 5.4.1','mimgui'],
-   path:'GTA San Andreas/moonloader/payday_tracker.lua',file:'payday_tracker.lua',size:'96 KB',sha:'b7d20f94a5c8e133',
-   log:[{v:'1.8.2',d:'2026-11-15',items:['Корректный учёт премий и штрафов','Экспорт истории в CSV']},
-        {v:'1.8.0',d:'2026-10-27',items:['Виджет дохода за час','История по дням с графиком']}]},
-  {id:'radio-tools',name:'Radio Tools',type:'lua',icon:'radio',ver:'1.3.0',d:'2026-10-30',dl:7300,stars:164,repo:'radio-tools',demo:true,
-   tag:'Шаблоны докладов для гос. структур: /r, /d, /gov с автоподстановкой ника и должности.',
-   about:'Доклады в рацию и департамент по одному нажатию: шаблоны с автоподстановкой ника, должности и кода юнита. Кулдауны не дадут заспамить эфир.',
-   feats:['Шаблоны /r и /d','Автоподстановка','Кулдауны per-шаблон','Чёрный список фраз'],
-   req:['MoonLoader 0.26+','SAMPFUNCS 5.4.1','mimgui'],
-   path:'GTA San Andreas/moonloader/radio_tools.lua',file:'radio_tools.lua',size:'71 KB',sha:'e15a83c6f092d4b7',
-   log:[{v:'1.3.0',d:'2026-10-30',items:['Шаблоны /gov и автоподстановка кода юнита','Кулдауны настраиваются per-шаблон']},
-        {v:'1.2.1',d:'2026-10-08',items:['Фикс дублирования докладов при лагах']}]},
-  {id:'route-navigator',name:'Route Navigator',type:'lua',icon:'compass',ver:'1.1.4',d:'2026-11-06',dl:5600,stars:118,repo:'route-navigator',demo:true,
-   tag:'GPS-метки до больниц, автосалонов, работ и складов — прямо на карте и радаре.',
-   about:'База из 120+ полезных точек на всех серверах: больницы, автосалоны, работы, склады, СТО. Ставь метку из ImGui-меню — маршрут появится на радаре.',
-   feats:['120+ точек','Категории и поиск','Маршрут на радаре','Свои точки с сохранением'],
-   req:['MoonLoader 0.26+','SAMPFUNCS 5.4.1','mimgui'],
-   path:'GTA San Andreas/moonloader/route_navigator.lua',file:'route_navigator.lua',size:'103 KB',sha:'47f0b9d1c3a82e56',
-   log:[{v:'1.1.4',d:'2026-11-06',items:['Добавлены точки складов Red-Rock и Yuma','Поиск по названию в меню']},
-        {v:'1.1.0',d:'2026-09-30',items:['Пользовательские точки с сохранением','Категории: работы, гос, сервисы']}]},
-  {id:'cactus-launcher',name:'Cactus Launcher',type:'exe',icon:'rocket',ver:'0.9.4',beta:true,d:'2026-12-01',dl:14200,stars:287,repo:'cactus-launcher',demo:true,
-   tag:'Лаунчер сборок: профили MoonLoader, автообновление скриптов из GitHub-релизов и бэкапы в один клик.',
-   about:'Одна программа вместо папки с архивами: профили сборок под разные серверы, обновление скриптов прямо из GitHub-релизов, бэкапы и откат в один клик. Открытый код, автообновление через Releases.',
-   feats:['Профили сборок','Автообновление из Releases','Бэкап moonloader/','Тёмная тема Sunset'],
-   req:['Windows 10/11 x64','.NET не требуется','Права админа не нужны'],
-   path:'C:/Games/CactusLauncher/CactusLauncher.exe',file:'CactusLauncher.exe',size:'6.8 MB',sha:'a2c94e07d5f18b63',
-   log:[{v:'0.9.4',d:'2026-12-01',items:['Автообновление утилит из GitHub Releases','Бэкап и откат сборки в один клик','Тёмная тема в стиле Sunset']},
-        {v:'0.9.0',d:'2026-11-10',items:['Профили сборок под серверы','Первый публичный бета-релиз']}]},
-  {id:'samp-fixer',name:'SAMP Fixer',type:'exe',icon:'wrench',ver:'1.2.0',d:'2026-11-20',dl:11100,stars:243,repo:'samp-fixer',demo:true,
-   tag:'Диагностика и починка связки GTA SA + SAMP + MoonLoader: Visual C++, .asi-конфликты, кривые пути.',
-   about:'Когда игра падает при входе, а скрипты молчат: утилита проверяет Visual C++, находит конфликтующие .asi, чинит пути и собирает отчёт, который можно приложить к Issue.',
-   feats:['Проверка Visual C++','Поиск конфликтующих .asi','Отчёт для Issue','Проверка путей игры'],
-   req:['Windows 10/11','Запуск от администратора'],
-   path:'C:/Games/SampFixer/SampFixer.exe',file:'SampFixer.exe',size:'3.1 MB',sha:'d8b3f51a92c47e08',
-   log:[{v:'1.2.0',d:'2026-11-20',items:['Детект конфликтующих .asi и dinput8','Отчёт для Issue одним файлом']},
-        {v:'1.1.0',d:'2026-10-15',items:['Проверка и установка Visual C++ 2013–2022']}]},
-  {id:'mesa-shots',name:'Mesa Shots',type:'exe',icon:'camera',ver:'2.0.3',d:'2026-10-12',dl:6400,stars:97,repo:'mesa-shots',demo:true,
-   tag:'Скриншоты по хоткею с водяным знаком сервера, датой и ником. Папки по серверам автоматически.',
-   about:'Скриншоты для отчётов и заявок: хоткей ловит кадр даже в полноэкранной игре, аккуратно подписывает сервер, ник и время, раскладывает по папкам. Никакого оверлея и хуков — чистый WinAPI.',
-   feats:['Хоткей без оверлея','Водяной знак','Автопапки по серверам','PNG / JPG качество'],
-   req:['Windows 10/11 x64','GTA SA в любом режиме'],
-   path:'C:/Games/MesaShots/MesaShots.exe',file:'MesaShots.exe',size:'2.4 MB',sha:'61e8c4a0b7d29f35',
-   log:[{v:'2.0.3',d:'2026-10-12',items:['Захват в полноэкранном режиме без мерцания','Настройка качества JPG']},
-        {v:'2.0.0',d:'2026-09-21',items:['Водяной знак: сервер, ник, время','Автопапки по серверам']}]},
-  {id:'desert-ui',name:'desert-ui',type:'lib',icon:'palette',ver:'1.0.7',d:'2026-11-25',dl:4300,stars:156,repo:'desert-ui',demo:true,
-   tag:'Библиотека тем mimgui в пустынном стиле: палитры, скругления, шрифты — подключай в свои скрипты.',
-   about:'Палитры «Sunset», «Mesa Night», «Saguaro» и «Overheat» для mimgui: токены цветов, скругления, отступы и хелперы виджетов. Подключается одной строкой — твои скрипты выглядят как часть экосистемы.',
-   feats:['4 готовые темы','Токены цветов','Хелперы виджетов','Совместима с mimgui 1.x'],
-   req:['mimgui 1.x','Lua 5.1 (MoonLoader)'],
-   path:'GTA San Andreas/moonloader/lib/desert_ui.lua',file:'desert_ui.lua',size:'41 KB',sha:'c07d92e4a1b65f89',
-   log:[{v:'1.0.7',d:'2026-11-25',items:['Тема «Overheat» и токены danger/warning','Хелперы для табов и тултипов']},
-        {v:'1.0.3',d:'2026-10-19',items:['Совместимость с mimgui 1.8','Фикс скруглений на DPI > 100%']}]}
+   log:[{v:'1.0',d:'2026-11-10',items:['Первая версия: лог /invite и /setrank','ImGui-панель со статистикой и очисткой','Отметка принятых инвайтов по сообщениям чата']}]}
 ];
 const SERVERS = [
   ['01','Tucson','ok'],['02','Scottdale','ok'],['03','Chandler','ok'],['04','Brainburg','ok'],
@@ -834,23 +834,22 @@ const SERVERS = [
 ];
 const COPY = {
   tree:'GTA San Andreas/\n├─ gta_sa.exe\n├─ dinput8.dll        ← ASI Loader\n├─ MoonLoader.asi\n├─ SAMPFUNCS.asi\n└─ moonloader/\n   ├─ config/\n   ├─ lib/\n   └─ CNNSFPanel.lua  ← твои скрипты здесь',
-  luaPath:'GTA San Andreas/moonloader/CNNSFPanel.lua',
-  exeCmd:'CactusLauncher.exe --profile tucson --autoupdate'
+  luaPath:'GTA San Andreas/moonloader/CNNSFPanel.lua'
 };
 const STEPS = {
   lua:[
     {t:'Подготовь игру',p:'Нужна чистая GTA San Andreas и SAMP 0.3.7. Играешь через Arizona Launcher? Он уже всё установил — просто открой настройки лаунчера и запомни путь к папке игры.'},
     {t:'Поставь MoonLoader и SAMPFUNCS',p:'Скачай MoonLoader 0.26.5 и SAMPFUNCS 5.4.1 с форума Blast.hk и распакуй архивы в корень игры, рядом с gta_sa.exe. Если .asi не подхватываются — добавь Ultimate ASI Loader (dinput8.dll).',code:'tree',codeLabel:'как должна выглядеть папка'},
-    {t:'Скачай .lua с сайта',p:'В каталоге нажми «Скачать» у нужного скрипта — файл .lua сохранится сразу в папку «Загрузки», без переходов на страницу с кодом. Исходники всегда можно посмотреть в репозитории.'},
-    {t:'Положи скрипт в moonloader/',p:'Скопируй .lua в папку moonloader. Конфиги и темы скрипт создаст сам в moonloader/config/ при первом запуске — ничего править вручную не нужно.',code:'luaPath',codeLabel:'пример пути'},
-    {t:'Запусти и проверь',p:'Зайди на любой сервер Arizona: в чате появится сообщение о загрузке скрипта. Панель CNNSF Log открывается командой /cnnsf, у других скриптов команда указана в описании.',note:'Ctrl+R перезагружает скрипты без выхода из игры. Если скрипт молчит — открой moonloader/moonloader.log: там будет причина.',tone:'ok'}
+    {t:'Скачай .lua с сайта',p:'В каталоге или в разделе «Скрипт» нажми «Скачать» — файл CNNSFPanel.lua сохранится сразу в папку «Загрузки», без переходов на страницу с кодом. Исходники всегда можно посмотреть в репозитории.'},
+    {t:'Положи скрипт в moonloader/',p:'Скопируй .lua в папку moonloader. Библиотеки mimgui и encoding уже идут в комплекте MoonLoader — ничего доустанавливать не нужно.',code:'luaPath',codeLabel:'пример пути'},
+    {t:'Запусти и проверь',p:'Зайди на любой сервер Arizona: в чате появится сообщение о загрузке скрипта. Панель CNNSF Log открывается командой /cnnsf.',note:'Ctrl+R перезагружает скрипты без выхода из игры. Если скрипт молчит — открой moonloader/moonloader.log: там будет причина.',tone:'ok'}
   ],
   exe:[
-    {t:'Скачай утилиту из Releases',p:'В каталоге выбери утилиту с бейджем EXE и скачай файл из Assets последнего релиза. Установка не нужна — это портативные программы.'},
+    {t:'Скачай утилиту из Releases',p:'Когда в каталоге появится EXE-утилита, качай файл из Assets последнего релиза на GitHub. Установка не нужна — это портативные программы.'},
     {t:'Пройди SmartScreen',p:'Windows может показать «Система защитила ваш компьютер». Нажми «Подробнее» → «Выполнить в любом случае».',note:'Утилиты не подписаны платным EV-сертификатом — это нормально для open-source. Исходники открыты, сборки идут через GitHub Actions.',tone:'warn'},
     {t:'Проверь антивирусом',p:'Компилированные утилиты с хоткеями иногда дают ложные срабатывания. Загрузи файл на VirusTotal и, если сработали только 1–3 эвристики, добавь папку в исключения.',note:'Больше трёх детектов? Не запускай файл и открой Issue — разберёмся вместе.',tone:'warn'},
-    {t:'Запусти рядом с игрой',p:'Утилиты работают поверх окна GTA SA. Запускай их после входа на сервер; список хоткеев и флагов есть в README каждого проекта.',code:'exeCmd',codeLabel:'пример запуска'},
-    {t:'Включи автообновление',p:'Cactus Launcher сам следит за релизами и обновляет утилиты. Либо нажми Watch → Custom → Releases на GitHub, чтобы получать уведомления о новых версиях.',note:'Готово. Профили и бэкапы лаунчера лежат рядом с exe — их можно копировать между ПК.',tone:'ok'}
+    {t:'Запусти рядом с игрой',p:'Утилиты работают поверх окна GTA SA. Запускай их после входа на сервер; список хоткеев и флагов будет в README каждого проекта.'},
+    {t:'Следи за обновлениями',p:'Нажми Watch → Custom → Releases на GitHub, чтобы получать уведомления о новых версиях, или подпишись на рассылку в боте поддержки.',note:'Готово. Профили и бэкапы утилит лежат рядом с exe — их можно копировать между ПК.',tone:'ok'}
   ]
 };
 const LUA_CHECK = `script_name("dimasik_check")
@@ -868,7 +867,6 @@ function main()
   while true do wait(0) end
 end
 `;
-/* ================= ХЕЛПЕРЫ ================= */
 const $ = id => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = n => n.toLocaleString('ru-RU');
@@ -882,13 +880,11 @@ const repoUrl = p => 'https://github.com/'+GH_USER+'/'+p.repo;
 const relUrl = p => repoUrl(p)+'/releases/latest';
 const dlUrl = p => p.fileUrl || repoUrl(p)+'/releases/download/v'+p.ver+'/'+p.file;
 const zipUrl = p => p.noRel ? repoUrl(p)+'/archive/refs/heads/main.zip' : repoUrl(p)+'/archive/refs/tags/v'+p.ver+'.zip';
-/* ссылки из констант — меняешь в одном месте */
 document.querySelectorAll('[data-gh-profile]').forEach(a => a.href = 'https://github.com/'+GH_USER);
 document.querySelectorAll('[data-gh-repos]').forEach(a => a.href = 'https://github.com/'+GH_USER+'?tab=repositories');
 document.querySelectorAll('[data-gh-issues]').forEach(a => a.href = 'https://github.com/'+GH_USER+'/CNNSFPanel.lua/issues');
 document.querySelectorAll('[data-bot-link]').forEach(a => a.href = TG_BOT);
 document.querySelectorAll('[data-blast-link]').forEach(a => a.href = BLAST_PROFILE);
-/* ================= TOASTS ================= */
 function toast(msg, icon, tone){
   const box = $('toasts');
   while (box.children.length >= 3) box.removeChild(box.firstChild);
@@ -913,7 +909,6 @@ function copyText(v){
     navigator.clipboard.writeText(v).then(copyOk, ()=>legacyCopy(v));
   } else legacyCopy(v);
 }
-/* ================= ПРЯМОЕ СКАЧИВАНИЕ ФАЙЛА ================= */
 function saveBlob(blob, name){
   const obj = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -934,7 +929,6 @@ function directDownload(url, name, id){
       toast('Прямое скачивание недоступно — открыл файл на GitHub, сохрани через Ctrl+S','alert','warn');
     });
 }
-/* ================= КАТАЛОГ ================= */
 const state = { q:'', type:'all', sort:'pop' };
 const grid = $('cardsGrid');
 function badgesHTML(p){
@@ -977,7 +971,8 @@ function renderCards(){
   $('catCount').textContent = list.length+' из '+PROJECTS.length;
 }
 function renderChips(){
-  const defs = [['all','Все'],['lua','Lua-скрипты'],['exe','EXE-утилиты'],['lib','Библиотеки']];
+  const defs = [['all','Все'],['lua','Lua-скрипты'],['exe','EXE-утилиты'],['lib','Библиотеки']]
+    .filter(([k]) => k==='all' || PROJECTS.some(p=>p.type===k));
   $('typeChips').innerHTML = defs.map(([k,label])=>{
     const n = k==='all' ? PROJECTS.length : PROJECTS.filter(p=>p.type===k).length;
     const on = state.type===k;
@@ -1014,7 +1009,6 @@ grid.addEventListener('keydown', e=>{
   const card = e.target.closest('[data-id]');
   if (card && e.target === card){ e.preventDefault(); openDrawer(card.dataset.id); }
 });
-/* ================= DRAWER ================= */
 const drawer = $('drawer'), overlay = $('drawerOverlay');
 let currentId = null, lastFocus = null;
 function assetRow(p, main){
@@ -1090,7 +1084,6 @@ function bump(id, msg, tone){
   if (el && currentId===id) el.textContent = fmt(p.dl);
   toast(msg || 'Загрузка началась — файл открыт на GitHub','download', tone || 'info');
 }
-/* ================= УСТАНОВКА ================= */
 function codeBlock(key,label){
   return '<div class="code"><div class="code-h"><span>'+label+'</span><button class="copy-btn" data-copy-key="'+key+'">'+ic('copy')+'<span>копировать</span></button></div><pre>'+esc(COPY[key])+'</pre></div>';
 }
@@ -1112,16 +1105,13 @@ $('testDl').addEventListener('click', ()=>{
   saveBlob(new Blob([LUA_CHECK], {type:'text/plain;charset=utf-8'}), 'dimasik_check.lua');
   toast('dimasik_check.lua сохранён — положи в moonloader/','download','ok');
 });
-/* ================= СЕРВЕРЫ ================= */
 $('serverGrid').innerHTML = SERVERS.map(([n,name,st])=>
   '<div class="srv" title="'+name+' — '+(st==='ok'?'протестировано':'проверяется, отчёт скоро')+'"><em>'+n+'</em><b>'+name+'</b><i class="sdot '+st+'"></i></div>').join('');
-/* ================= FAQ ================= */
 document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click', ()=>{
   const item = q.closest('.faq-item'), wasOpen = item.classList.contains('open');
   document.querySelectorAll('.faq-item.open').forEach(x=>{ x.classList.remove('open'); x.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
   if (!wasOpen){ item.classList.add('open'); q.setAttribute('aria-expanded','true'); }
 }));
-/* ================= ГЛОБАЛЬНАЯ ДЕЛЕГАЦИЯ ================= */
 document.addEventListener('click', e=>{
   const df = e.target.closest('[data-dl-file]');
   if (df){ e.preventDefault(); directDownload(df.dataset.dlUrl, df.dataset.dlFile, df.dataset.dlId); return; }
@@ -1132,7 +1122,7 @@ document.addEventListener('click', e=>{
   const op = e.target.closest('[data-open-project]');
   if (op){ openDrawer(op.dataset.openProject); return; }
   const as = e.target.closest('[data-asset]');
-  if (as){ bump(as.dataset.asset); /* ссылка открывается как обычно */ }
+  if (as){ bump(as.dataset.asset); }
   const cl = e.target.closest('[data-close-drawer]');
   if (cl){ closeDrawer(); return; }
 });
@@ -1150,7 +1140,6 @@ document.addEventListener('keydown', e=>{
     else if (!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
   }
 });
-/* ================= МОБИЛЬНОЕ МЕНЮ ================= */
 const burger = $('burger'), menu = $('mobileMenu'), navbar = $('navbar');
 function closeMenu(){
   menu.classList.remove('open'); burger.classList.remove('open');
@@ -1163,10 +1152,9 @@ burger.addEventListener('click', ()=>{
 });
 menu.addEventListener('click', e=>{ if (e.target.closest('a')) closeMenu(); });
 window.addEventListener('resize', ()=>{ if (window.innerWidth>980) closeMenu(); });
-/* ================= SCROLL: прогресс, spy, параллакс ================= */
 const plxEls = Array.from(document.querySelectorAll('.plx'));
 const hero = $('top'), backTop = $('backTop'), navLinks = Array.from(document.querySelectorAll('.nav-link'));
-const secIds = ['catalog','install','servers','faq'];
+const secIds = ['catalog','about','install','servers','faq'];
 let ticking = false;
 function update(){
   ticking = false;
@@ -1193,16 +1181,15 @@ function update(){
 window.addEventListener('scroll', ()=>{ if (!ticking){ requestAnimationFrame(update); ticking = true; } }, {passive:true});
 window.addEventListener('resize', update);
 backTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior: reduced?'auto':'smooth'}));
-/* ================= REVEAL + СЧЁТЧИКИ ================= */
 const rio = new IntersectionObserver(es=>es.forEach(en=>{
   if (en.isIntersecting){ en.target.classList.add('in'); rio.unobserve(en.target); }
 }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('[data-reveal]').forEach(el=>rio.observe(el));
 (function(){
   const sums = {
-    dl:[PROJECTS.reduce((s,p)=>s+p.dl,0),'+'],
-    stars:[PROJECTS.reduce((s,p)=>s+p.stars,0),''],
     proj:[PROJECTS.length,''],
+    cmds:[2,''],
+    rec:[50,''],
     srv:[SERVERS.length,'']
   };
   document.querySelectorAll('.count').forEach(el=>{
@@ -1226,7 +1213,6 @@ const cio = new IntersectionObserver(es=>es.forEach(en=>{
   if (en.isIntersecting){ animateCount(en.target); cio.unobserve(en.target); }
 }), {threshold:.6});
 document.querySelectorAll('.count').forEach(el=>cio.observe(el));
-/* ================= ЗВЁЗДЫ / MARQUEE ================= */
 (function(){
   const box = $('stars');
   for (let i=0;i<46;i++){
@@ -1239,7 +1225,6 @@ document.querySelectorAll('.count').forEach(el=>cio.observe(el));
   const track = $('mqTrack');
   track.innerHTML += track.innerHTML;
 })();
-/* ================= ТЕРМИНАЛ: твой реальный скрипт ================= */
 const LINES = [
   [['f','script_name'],['p','('],['s','"CNNSF_Log"'],['p',')']],
   [['f','script_version'],['p','('],['s','"1.0"'],['p',')']],
@@ -1297,7 +1282,6 @@ function typeLoop(){
     setTimeout(tick, 14+Math.random()*26);
   })();
 }
-/* ================= INIT ================= */
 $('year').textContent = new Date().getFullYear();
 renderChips();
 renderCards();
