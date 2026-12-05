@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#140b08">
+<meta name="description" content="Dimasik_31 (goroladuca-cloud) — открытые Lua-скрипты для MoonLoader и EXE-утилиты для Arizona Role Play. Релизы на GitHub, поддержка в Telegram.">
+<title>DIMASIK.DEV — скрипты и EXE для Arizona RP · Dimasik_31</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23ff6b1a'/><text x='50' y='73' font-size='62' font-family='Arial, sans-serif' font-weight='900' text-anchor='middle' fill='%231a0a05'>D</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#140b08; --bg1:#1b0f0a; --sur:#281911; --sur2:#312015;
+  --line:rgba(255,158,92,.16); --line2:rgba(255,158,92,.32);
+  --sand:#f7e9d8; --muted:#c9a68b; --dim:#9a7a63;
+  --ember:#ff6b1a; --gold:#ffc857; --amber:#ffb347; --red:#ff3d2e;
+  --cyan:#3fd6ff; --acid:#a4e34a; --magenta:#ff5fa8;
+  --ok:#8fe06a; --warn:#ffc857; --danger:#ff5f4d; --info:#3fd6ff;
+  --nav-h:72px; --tlh:21px;
+  --fd:'Russo One',system-ui,sans-serif;
+  --fb:'Manrope',system-ui,sans-serif;
+  --fm:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg0);color:var(--sand);font-family:var(--fb);font-size:16px;line-height:1.6;overflow-x:hidden}
+body.lock{overflow:hidden}
+::selection{background:var(--ember);color:#1a0a05}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:#160c08}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ff8a2a,#b33a12);border-radius:8px;border:3px solid #160c08}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffb347,#ff6b1a)}
+*{scrollbar-width:thin;scrollbar-color:#c2481a #160c08}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img,svg{display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic14{width:14px;height:14px}.ic16{width:16px;height:16px}.ic20{width:20px;height:20px}.ic22{width:22px;height:22px}.ic28{width:28px;height:28px}
+.container{width:min(1180px,100% - 40px);margin-inline:auto}
+section{scroll-margin-top:calc(var(--nav-h) + 18px);position:relative}
+.grain{position:fixed;inset:-50%;z-index:500;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 8s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}}
+/* ---------- КНОПКИ / БЕЙДЖИ ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:15px;padding:13px 22px;border-radius:12px;border:1px solid transparent;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-p{background:linear-gradient(135deg,var(--amber),var(--ember));color:#2a1204;box-shadow:0 8px 24px -10px rgba(255,107,26,.55)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 32px -10px rgba(255,107,26,.7)}
+.btn-g{border-color:var(--line2);color:var(--sand);background:rgba(255,158,92,.05)}
+.btn-g:hover{border-color:var(--ember);background:rgba(255,107,26,.1);transform:translateY(-2px)}
+.btn-sm{padding:9px 15px;font-size:13.5px;border-radius:10px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);color:var(--muted);transition:.25s;flex:none}
+.icon-btn:hover{color:var(--gold);border-color:var(--ember);background:rgba(255,107,26,.1);transform:translateY(-2px)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:1px;padding:4px 9px;border-radius:7px;border:1px solid}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.t-lua .badge,.badge.t-lua{color:#9fe7ff;background:rgba(63,214,255,.1);border-color:rgba(63,214,255,.35)}
+.t-exe .badge,.badge.t-exe{color:#ffd98f;background:rgba(255,200,87,.1);border-color:rgba(255,200,87,.35)}
+.t-lib .badge,.badge.t-lib{color:#ff9fca;background:rgba(255,95,168,.1);border-color:rgba(255,95,168,.35)}
+.ver{font-family:var(--fm);font-size:11.5px;color:var(--dim);border:1px solid var(--line);padding:4px 8px;border-radius:7px}
+.beta{font-family:var(--fm);font-size:10.5px;font-weight:700;color:#2a1204;background:linear-gradient(135deg,var(--gold),var(--ember));padding:4px 8px;border-radius:7px;letter-spacing:1px}
+.live{font-family:var(--fm);font-size:10.5px;font-weight:700;color:#1c2a10;background:linear-gradient(135deg,var(--acid),#6fbf3a);padding:4px 8px;border-radius:7px;letter-spacing:1px}
+.demo-tag{font-family:var(--fm);font-size:10.5px;color:var(--dim);border:1px dashed var(--line2);padding:4px 8px;border-radius:7px;letter-spacing:1px}
+.eyebrow{font-family:var(--fm);font-size:12px;letter-spacing:2.5px;color:var(--ember);text-transform:uppercase}
+.sec-head{margin-bottom:44px}
+.sec-head h2{font-family:var(--fd);font-size:clamp(1.7rem,3.4vw,2.5rem);letter-spacing:.5px;text-transform:uppercase;margin:12px 0 12px;line-height:1.2}
+.sec-head p{color:var(--muted);max-width:660px;font-size:15.5px}
+.sec-head p a{color:var(--cyan);border-bottom:1px dashed rgba(63,214,255,.4)}
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s)}
+[data-reveal].in{opacity:1;transform:none}
+/* ---------- NAV ---------- */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+#navbar.scrolled,#navbar.menu-open{background:rgba(20,11,8,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav-in{height:var(--nav-h);display:flex;align-items:center;gap:26px}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--fd);font-size:17px;letter-spacing:1px}
+.logo-tile{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--amber),var(--red));display:flex;align-items:center;justify-content:center;color:#2a1204;box-shadow:0 6px 18px -6px rgba(255,107,26,.6)}
+.logo-letter{font-family:var(--fd);font-size:19px;line-height:1;color:#2a1204}
+.logo b{color:var(--ember);font-weight:400}
+.nav-links{display:flex;gap:26px;margin-left:auto}
+.nav-link{position:relative;font-size:14px;font-weight:700;color:var(--muted);padding:6px 2px;transition:color .25s}
+.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--ember),var(--magenta));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav-link:hover{color:var(--sand)}
+.nav-link.active{color:var(--sand)}
+.nav-link.active::after{transform:scaleX(1)}
+.nav-gh{margin-left:6px}
+.nav-support{margin-left:2px}
+#navProgress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--ember),var(--magenta),var(--cyan));box-shadow:0 0 10px rgba(255,107,26,.6)}
+#burger{display:none;width:42px;height:42px;border:1px solid var(--line2);border-radius:10px;position:relative;margin-left:auto}
+#burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--sand);border-radius:2px;transition:.3s;top:16px}
+#burger span:last-child{top:24px}
+#burger.open span:first-child{top:20px;transform:rotate(45deg)}
+#burger.open span:last-child{top:20px;transform:rotate(-45deg)}
+.mmenu{position:absolute;top:100%;left:0;right:0;background:rgba(20,11,8,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:18px 20px 22px;display:flex;flex-direction:column;gap:4px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:.3s;pointer-events:none}
+.mmenu.open{visibility:visible;opacity:1;transform:none;pointer-events:auto}
+.m-link{font-weight:700;font-size:16px;padding:11px 6px;border-bottom:1px solid var(--line);color:var(--muted)}
+.m-link:hover{color:var(--sand)}
+.mmenu .btn{margin-top:14px}
+/* ---------- HERO ---------- */
+#top{position:relative;min-height:100svh;overflow:hidden;padding:150px 0 300px;background:radial-gradient(1100px 520px at 85% 108%,rgba(255,138,42,.35),transparent 60%),linear-gradient(180deg,#10060e 0%,#22091f 26%,#47122a 48%,#7c1f26 66%,#c2431f 82%,#ff8a2a 100%)}
+.scene{position:absolute;inset:0;pointer-events:none}
+.stars{position:absolute;inset:0}
+.star{position:absolute;border-radius:50%;background:#ffe9c9;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+.shoot{position:absolute;top:12%;left:-10%;width:130px;height:2px;background:linear-gradient(90deg,transparent,#ffd9a0);opacity:0;animation:shoot 9s linear infinite}
+@keyframes shoot{0%{transform:translate(0,0) rotate(-16deg);opacity:0}3%{opacity:.9}12%{transform:translate(62vw,17vh) rotate(-16deg);opacity:0}100%{transform:translate(62vw,17vh) rotate(-16deg);opacity:0}}
+.sun-wrap{position:absolute;right:9%;bottom:170px;width:320px;height:320px}
+.sun-disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 32%,#ffe9a8 0%,#ffc857 32%,#ff8a2a 64%,#ff5a1f 100%);box-shadow:0 0 90px 30px rgba(255,138,42,.45),0 0 220px 90px rgba(255,90,31,.22);animation:sunPulse 7s ease-in-out infinite}
+.sun-disc::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 16px,rgba(43,13,24,.55) 16px 21px);-webkit-mask-image:linear-gradient(180deg,transparent 32%,#000 62%);mask-image:linear-gradient(180deg,transparent 32%,#000 62%)}
+@keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.heat{position:absolute;left:0;right:0;bottom:190px;height:80px;background:linear-gradient(180deg,transparent,rgba(255,158,60,.14),transparent);filter:blur(7px);animation:heat 5s ease-in-out infinite}
+@keyframes heat{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:.9;transform:translateY(-5px)}}
+.mesa{position:absolute;left:-2%;right:-2%;bottom:-2px;height:260px}
+.mesa svg{width:100%;height:100%}
+.cacti{position:absolute;inset:0;color:#0c0402}
+.cactus{position:absolute}
+.hero-in{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.hero-copy>*{animation:riseIn .8s cubic-bezier(.2,.7,.3,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}.hero-copy>*:nth-child(4){animation-delay:.24s}.hero-copy>*:nth-child(5){animation-delay:.34s}
+@keyframes riseIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--fm);font-size:12.5px;letter-spacing:1.5px;color:var(--gold);border:1px solid rgba(255,200,87,.35);background:rgba(255,200,87,.07);padding:8px 14px;border-radius:999px}
+.hero-eyebrow .ic{width:15px;height:15px;color:var(--gold)}
+h1{font-family:var(--fd);font-size:clamp(2.3rem,5.2vw,4.2rem);line-height:1.08;letter-spacing:.5px;text-transform:uppercase;margin:22px 0 18px}
+.grad{background:linear-gradient(100deg,var(--gold) 5%,var(--ember) 45%,var(--magenta) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(255,107,26,.35))}
+.hero-sub{color:var(--muted);font-size:16.5px;max-width:560px}
+.hero-sub b{color:var(--sand)}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hchip{font-family:var(--fm);font-size:11.5px;color:var(--muted);border:1px solid var(--line2);padding:6px 11px;border-radius:8px;display:inline-flex;align-items:center;gap:7px}
+.hchip i{width:6px;height:6px;border-radius:50%;flex:none}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:46px;animation:riseIn .8s .45s cubic-bezier(.2,.7,.3,1) both}
+.stat{border-left:2px solid var(--line2);padding-left:14px}
+.stat .count{font-family:var(--fd);font-size:clamp(1.3rem,2.2vw,1.75rem);color:var(--gold);display:block;line-height:1.2}
+.stat small{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);font-weight:700}
+/* терминал */
+.term{position:relative;background:#1a0e09;border:1px solid var(--line2);border-radius:16px;box-shadow:0 30px 70px -30px rgba(0,0,0,.8),0 0 60px -20px rgba(255,107,26,.25);animation:riseIn .8s .3s cubic-bezier(.2,.7,.3,1) both}
+.term-head{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot.r{background:#ff5f4d}.dot.y{background:#ffc857}.dot.g{background:#8fe06a}
+.term-title{font-family:var(--fm);font-size:12px;color:var(--muted);margin-left:8px}
+.term-head .badge{margin-left:auto}
+.term-body{padding:16px 18px}
+.term-code{height:calc(var(--tlh)*16);font-family:var(--fm);font-size:13px;line-height:var(--tlh);white-space:pre;overflow:hidden}
+.tl{height:var(--tlh)}
+.tk-k{color:var(--magenta)}.tk-s{color:var(--gold)}.tk-f{color:var(--cyan)}.tk-n{color:var(--acid)}.tk-p{color:#e8d5c2}.tk-o{color:var(--ember)}.tk-ok{color:var(--ok)}
+.caret{display:inline-block;width:8px;height:15px;background:var(--ember);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.term-foot{display:flex;align-items:center;gap:9px;padding:11px 16px;border-top:1px solid var(--line);font-family:var(--fm);font-size:11.5px;color:var(--dim)}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:twinkle 2s ease-in-out infinite}
+.term-keys{margin-left:auto;color:var(--dim)}
+.term-chip{position:absolute;left:-14px;bottom:-16px;display:flex;align-items:center;gap:10px;background:#241410;border:1px solid var(--line2);border-radius:12px;padding:10px 15px;font-family:var(--fm);font-size:12px;color:var(--sand);box-shadow:0 14px 30px -12px rgba(0,0,0,.7);transition:.25s}
+.term-chip .ic{color:var(--gold)}
+.term-chip:hover{border-color:var(--ember);transform:translateY(-3px)}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;width:42px;height:42px;border:1px solid var(--line2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);animation:hint 2s ease-in-out infinite;background:rgba(20,11,8,.4)}
+@keyframes hint{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+/* ---------- MARQUEE ---------- */
+.marquee{background:#1d0d09;border-block:1px solid var(--line);overflow:hidden;padding:14px 0}
+.mq-track{display:inline-flex;white-space:nowrap;animation:mq 30s linear infinite;will-change:transform}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-item{font-family:var(--fm);font-size:12.5px;letter-spacing:2px;color:var(--dim);padding:0 22px;display:inline-flex;align-items:center;gap:22px}
+.mq-item::after{content:"✦";color:var(--ember)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* ---------- СЕКЦИИ ---------- */
+.sec{padding:110px 0}
+#catalog{background:radial-gradient(800px 400px at 8% 0%,rgba(255,107,26,.09),transparent 60%),radial-gradient(700px 420px at 96% 30%,rgba(63,214,255,.06),transparent 60%),var(--bg0)}
+#install{background:radial-gradient(800px 420px at 90% 10%,rgba(255,95,168,.07),transparent 60%),radial-gradient(700px 400px at 5% 80%,rgba(63,214,255,.06),transparent 60%),var(--bg1)}
+#servers{background:radial-gradient(800px 400px at 50% 0%,rgba(164,227,74,.06),transparent 60%),var(--bg0)}
+#faq{background:radial-gradient(800px 420px at 10% 20%,rgba(255,200,87,.06),transparent 60%),var(--bg1)}
+/* ---------- КАТАЛОГ ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
+.search{position:relative;flex:1;min-width:230px}
+.search .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--dim);width:17px;height:17px;pointer-events:none}
+.search input{width:100%;background:var(--sur);border:1px solid var(--line);border-radius:12px;color:var(--sand);font-family:var(--fb);font-size:14.5px;font-weight:600;padding:12px 42px;transition:.25s}
+.search input::placeholder{color:var(--dim);font-weight:500}
+.search input:focus{outline:none;border-color:var(--ember);box-shadow:0 0 0 3px rgba(255,107,26,.15)}
+#searchClear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:8px;display:none;align-items:center;justify-content:center;color:var(--dim)}
+#searchClear.show{display:flex}
+#searchClear:hover{color:var(--sand);background:rgba(255,158,92,.1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--line);padding:9px 14px;border-radius:999px;transition:.25s}
+.chip span{font-family:var(--fm);font-size:11px;opacity:.75}
+.chip:hover{border-color:var(--line2);color:var(--sand)}
+.chip.on{background:linear-gradient(135deg,var(--amber),var(--ember));color:#2a1204;border-color:transparent;box-shadow:0 6px 18px -8px rgba(255,107,26,.6)}
+.sortsel{appearance:none;-webkit-appearance:none;background:var(--sur) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9a68b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:12px;color:var(--sand);font-family:var(--fb);font-weight:700;font-size:13.5px;padding:12px 38px 12px 14px;cursor:pointer;transition:.25s}
+.sortsel:focus{outline:none;border-color:var(--ember)}
+.cat-count{font-family:var(--fm);font-size:12px;color:var(--dim);margin-bottom:16px}
+.cat-count b{color:var(--gold);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,#2a1a11,#20120c);border:1px solid var(--line);border-radius:18px;padding:22px;cursor:pointer;transition:transform .3s,border-color .3s,box-shadow .3s;animation:cardIn .5s both;animation-delay:var(--d,0ms);overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;opacity:.85}
+.card.t-lua::before{background:linear-gradient(90deg,var(--cyan),transparent 70%)}
+.card.t-exe::before{background:linear-gradient(90deg,var(--gold),transparent 70%)}
+.card.t-lib::before{background:linear-gradient(90deg,var(--magenta),transparent 70%)}
+.card:hover{transform:translateY(-5px)}
+.card.t-lua:hover{border-color:rgba(63,214,255,.45);box-shadow:0 22px 44px -20px rgba(63,214,255,.3)}
+.card.t-exe:hover{border-color:rgba(255,200,87,.45);box-shadow:0 22px 44px -20px rgba(255,200,87,.3)}
+.card.t-lib:hover{border-color:rgba(255,95,168,.45);box-shadow:0 22px 44px -20px rgba(255,95,168,.3)}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:15px}
+.tile{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .3s}
+.card:hover .tile{transform:rotate(-6deg) scale(1.06)}
+.tile.t-lua{background:linear-gradient(135deg,rgba(63,214,255,.22),rgba(63,214,255,.05));color:#9fe7ff;border:1px solid rgba(63,214,255,.3)}
+.tile.t-exe{background:linear-gradient(135deg,rgba(255,200,87,.22),rgba(255,200,87,.05));color:#ffd98f;border:1px solid rgba(255,200,87,.3)}
+.tile.t-lib{background:linear-gradient(135deg,rgba(255,95,168,.22),rgba(255,95,168,.05));color:#ff9fca;border:1px solid rgba(255,95,168,.3)}
+.card-badges{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;justify-content:flex-end}
+.card h3{font-family:var(--fd);font-size:19px;letter-spacing:.5px;margin-bottom:8px}
+.card-tag{font-size:13.5px;color:var(--muted);line-height:1.55;min-height:63px}
+.card-feats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+.card-feats span{font-family:var(--fm);font-size:10.5px;color:var(--dim);border:1px solid var(--line);padding:4px 8px;border-radius:6px}
+.card-meta{display:flex;align-items:center;gap:15px;font-family:var(--fm);font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.card-meta span{display:inline-flex;align-items:center;gap:6px}
+.card-meta .dl{color:var(--ember)}.card-meta .st{color:var(--gold)}
+.card-date{margin-left:auto;color:var(--dim)}
+.card-actions{display:flex;gap:10px;margin-top:14px}
+.card-dl{flex:1}
+.empty{padding:70px 20px;text-align:center;border:1px dashed var(--line2);border-radius:18px}
+.empty .ic{width:60px;height:60px;color:var(--dim);margin:0 auto}
+.empty h3{font-family:var(--fd);font-size:20px;margin:16px 0 8px}
+.empty p{color:var(--muted);font-size:14px}
+.empty .btn{margin-top:20px}
+/* ---------- УСТАНОВКА ---------- */
+.tabs{display:inline-flex;background:var(--sur);border:1px solid var(--line);border-radius:13px;padding:4px;gap:4px;margin-bottom:34px}
+.tab{padding:10px 20px;border-radius:9px;font-weight:800;font-size:14px;color:var(--muted);transition:.25s;display:inline-flex;align-items:center;gap:8px}
+.tab.on{background:linear-gradient(135deg,var(--amber),var(--ember));color:#2a1204;box-shadow:0 6px 16px -6px rgba(255,107,26,.5)}
+.install-grid{display:grid;grid-template-columns:1fr 340px;gap:44px;align-items:start}
+.steps.swap{animation:fadeSlide .45s both}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.step{display:grid;grid-template-columns:44px 1fr;gap:18px;position:relative;padding-bottom:34px}
+.step:not(.last)::before{content:"";position:absolute;left:21px;top:48px;bottom:4px;width:2px;background:linear-gradient(180deg,var(--ember),rgba(255,107,26,.08))}
+.step-n{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--sur);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:17px;color:var(--gold);box-shadow:0 0 20px -6px rgba(255,107,26,.4)}
+.step-c h4{font-family:var(--fd);font-size:16.5px;letter-spacing:.4px;margin:9px 0 8px}
+.step-c>p{color:var(--muted);font-size:14.5px;line-height:1.7}
+.code{margin-top:14px;background:#170c08;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.code-h{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid var(--line);font-family:var(--fm);font-size:11px;color:var(--dim)}
+.copy-btn{display:inline-flex;align-items:center;gap:6px;font-family:var(--fm);font-size:11px;color:var(--muted);padding:4px 8px;border-radius:7px;transition:.2s}
+.copy-btn:hover{color:var(--gold);background:rgba(255,200,87,.08)}
+.copy-btn .ic{width:13px;height:13px}
+.code pre{padding:14px 16px;font-family:var(--fm);font-size:12.5px;line-height:1.7;color:#ffd98f;overflow-x:auto}
+.callout{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:13.5px;line-height:1.6}
+.callout .ic{width:17px;height:17px;margin-top:2px}
+.callout.ok{background:rgba(143,224,106,.07);border-left:3px solid var(--ok);color:#cfe8bd}
+.callout.ok .ic{color:var(--ok)}
+.callout.warn{background:rgba(255,200,87,.07);border-left:3px solid var(--warn);color:#ecd9ae}
+.callout.warn .ic{color:var(--warn)}
+.aside{position:sticky;top:calc(var(--nav-h) + 24px);display:flex;flex-direction:column;gap:16px}
+.a-card{background:var(--sur);border:1px solid var(--line);border-radius:16px;padding:20px}
+.a-card h5{font-family:var(--fm);font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ember);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.req{list-style:none;display:flex;flex-direction:column;gap:9px}
+.req li{display:flex;gap:9px;align-items:center;font-size:13.5px;color:var(--muted);font-weight:600}
+.req .ic{width:15px;height:15px;color:var(--acid)}
+.a-test{background:linear-gradient(150deg,#2e1a10,#241209);border-color:var(--line2)}
+.a-test p{font-size:13.5px;color:var(--muted);margin-bottom:15px}
+.a-test .btn{width:100%}
+.a-warn{border-color:rgba(255,200,87,.35);background:rgba(255,200,87,.05)}
+.a-warn h5{color:var(--warn)}
+.a-warn p{font-size:13px;color:var(--muted);line-height:1.65}
+/* ---------- СЕРВЕРЫ ---------- */
+.legend{display:flex;gap:20px;font-family:var(--fm);font-size:12px;color:var(--muted);margin-bottom:20px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sdot{width:8px;height:8px;border-radius:50%;flex:none}
+.sdot.ok{background:var(--acid);box-shadow:0 0 9px var(--acid)}
+.sdot.wip{background:var(--gold);box-shadow:0 0 9px var(--gold)}
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.srv{display:flex;align-items:center;gap:10px;background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:.25s}
+.srv:hover{transform:translateY(-2px);border-color:rgba(164,227,74,.4)}
+.srv em{font-family:var(--fm);font-style:normal;font-size:11px;color:var(--dim)}
+.srv b{font-size:13.5px;font-weight:700}
+.srv .sdot{margin-left:auto}
+.srv-note{margin-top:20px;font-size:13.5px;color:var(--dim)}
+.srv-note a{color:var(--cyan);border-bottom:1px dashed rgba(63,214,255,.4)}
+/* ---------- FAQ ---------- */
+.faq-list{max-width:860px}
+.faq-item{background:var(--sur);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:border-color .3s}
+.faq-item.open{border-color:var(--line2)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:18px 20px;font-weight:800;font-size:15.5px;transition:color .25s}
+.faq-q:hover{color:var(--gold)}
+.faq-q .ic{color:var(--ember);transition:transform .35s;width:20px;height:20px}
+.faq-item.open .faq-q .ic{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.3,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a-in{overflow:hidden;min-height:0}
+.faq-a-in p{padding:0 20px 18px;color:var(--muted);font-size:14.5px;line-height:1.75}
+.faq-a-in code{font-family:var(--fm);font-size:12.5px;background:#170c08;color:var(--gold);padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
+.faq-a-in a{color:var(--cyan);border-bottom:1px dashed rgba(63,214,255,.4)}
+/* ---------- CTA ---------- */
+.cta{border:1px solid transparent;border-radius:20px;background:linear-gradient(#241410,#241410) padding-box,linear-gradient(120deg,var(--ember),var(--magenta),var(--cyan)) border-box;padding:36px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.cta-sun{color:var(--gold);animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta-txt{flex:1;min-width:260px}
+.cta h3{font-family:var(--fd);font-size:clamp(1.3rem,2.4vw,1.7rem);letter-spacing:.5px;margin-bottom:8px}
+.cta p{color:var(--muted);font-size:14.5px;max-width:520px}
+.cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+/* ---------- FOOTER ---------- */
+footer{background:#0f0705;border-top:1px solid var(--line);padding:60px 0 30px}
+.f-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.2fr;gap:40px}
+.f-brand p{color:var(--dim);font-size:13.5px;margin:16px 0 18px;max-width:300px}
+.socials{display:flex;gap:10px}
+.f-col h5{font-family:var(--fm);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.f-col a,.f-col button{display:block;text-align:left;color:var(--muted);font-size:14px;font-weight:600;padding:6px 0;transition:.2s}
+.f-col a:hover,.f-col button:hover{color:var(--gold);transform:translateX(3px)}
+.f-bottom{border-top:1px solid var(--line);margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.f-bottom p{max-width:640px;line-height:1.6}
+/* ---------- DRAWER ---------- */
+#drawerOverlay{position:fixed;inset:0;z-index:200;background:rgba(10,4,3,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s}
+#drawerOverlay.open{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;z-index:210;width:min(560px,100%);background:#1e110b;border-left:1px solid var(--line2);display:flex;flex-direction:column;transform:translateX(103%);transition:transform .45s cubic-bezier(.22,.9,.3,1);box-shadow:-30px 0 80px rgba(0,0,0,.5)}
+#drawer.open{transform:none}
+.dr-head{display:flex;gap:14px;align-items:flex-start;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dr-head .tile{width:50px;height:50px}
+.dr-title h3{font-family:var(--fd);font-size:21px;letter-spacing:.5px;margin-bottom:7px}
+.dr-badges{display:flex;flex-wrap:wrap;gap:6px}
+.dr-close{margin-left:auto;width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.2s;flex:none}
+.dr-close:hover{color:var(--sand);border-color:var(--danger);background:rgba(255,95,77,.1)}
+.dr-scroll{flex:1;overflow-y:auto;padding:22px 24px}
+.dr-meta{display:flex;flex-wrap:wrap;gap:16px;font-family:var(--fm);font-size:12px;color:var(--muted);margin-bottom:18px}
+.dr-meta span{display:inline-flex;align-items:center;gap:6px}
+.dr-meta .dl{color:var(--ember)}.dr-meta .st{color:var(--gold)}
+.dr-about{color:var(--muted);font-size:14.5px;line-height:1.7}
+.dr-scroll h5{font-family:var(--fm);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ember);margin:26px 0 13px}
+.dr-feats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dr-feats div{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);font-weight:600}
+.dr-feats .ic{width:15px;height:15px;color:var(--acid);margin-top:2px}
+.log-item{margin-bottom:16px}
+.log-head{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.log-v{font-family:var(--fm);font-size:12px;font-weight:700;color:var(--gold);border:1px solid rgba(255,200,87,.35);padding:3px 8px;border-radius:6px}
+.log-d{font-size:12px;color:var(--dim)}
+.log-item ul{padding-left:18px}
+.log-item li{font-size:13.5px;color:var(--muted);line-height:1.65}
+.log-item li::marker{color:var(--ember)}
+.req-chips{display:flex;flex-wrap:wrap;gap:8px}
+.req-chips span{font-family:var(--fm);font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+.path{display:flex;align-items:center;gap:12px;background:#170c08;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.path code{font-family:var(--fm);font-size:12px;color:#ffd98f;flex:1;word-break:break-all}
+.asset{display:flex;align-items:center;gap:12px;background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;transition:border-color .25s}
+.asset:hover{border-color:var(--line2)}
+.asset>.ic{width:22px;height:22px}
+.asset.t-lua>.ic{color:#9fe7ff}.asset.t-exe>.ic{color:#ffd98f}.asset.t-lib>.ic{color:#ff9fca}
+.asset-name{font-size:14px;font-weight:700}
+.asset-sub{font-family:var(--fm);font-size:10.5px;color:var(--dim);margin-top:3px}
+.sha{cursor:pointer;border-bottom:1px dashed var(--dim)}
+.sha:hover{color:var(--gold)}
+.asset .icon-btn{margin-left:auto;width:36px;height:36px}
+.dr-note{font-size:12.5px;color:var(--dim);margin-top:14px;line-height:1.6}
+.dr-note a{color:var(--cyan)}
+.dr-foot{display:flex;gap:12px;padding:16px 24px;border-top:1px solid var(--line);background:#1a0e09}
+.dr-foot .btn-p{flex:1}
+/* ---------- TOASTS / BACKTOP ---------- */
+#toasts{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;background:rgba(36,20,16,.96);border:1px solid var(--line2);border-radius:12px;padding:12px 18px;font-size:13.5px;font-weight:700;box-shadow:0 16px 40px -12px rgba(0,0,0,.7);opacity:0;transform:translateY(12px);transition:.3s;max-width:90vw}
+.toast.show{opacity:1;transform:none}
+.toast.ok .ic{color:var(--ok)}.toast.info .ic{color:var(--info)}.toast.warn .ic{color:var(--warn)}.toast.err .ic{color:var(--danger)}
+#backTop{position:fixed;right:22px;bottom:22px;z-index:90;width:46px;height:46px;border-radius:50%;background:var(--sur);border:1px solid var(--line2);color:var(--gold);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s}
+#backTop.show{opacity:1;pointer-events:auto;transform:none}
+#backTop:hover{background:linear-gradient(135deg,var(--amber),var(--ember));color:#2a1204}
+.noscript{padding:100px 20px 20px;text-align:center;color:var(--warn);font-weight:700}
+/* ---------- ADAPTIVE ---------- */
+@media (max-width:1080px){
+  .install-grid{grid-template-columns:1fr}
+  .aside{position:static;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .a-warn{grid-column:1/-1}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:980px){
+  .nav-links,.nav-gh,.nav-support{display:none}
+  #burger{display:block}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .term{max-width:620px}
+  #top{padding-top:120px;padding-bottom:260px}
+  .scroll-hint{display:none}
+  .sun-wrap{right:-50px;bottom:150px;width:230px;height:230px}
+}
+@media (max-width:640px){
+  .container{width:calc(100% - 32px)}
+  .sec{padding:72px 0}
+  .hero-stats{grid-template-columns:1fr 1fr;gap:18px}
+  .cards{grid-template-columns:1fr}
+  .sortsel{flex:1}
+  .term-chip{display:none}
+  .term-code{font-size:11.5px;--tlh:19px}
+  .aside{grid-template-columns:1fr}
+  .srv-grid{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}
+  .cta{padding:26px}
+  .f-grid{grid-template-columns:1fr;gap:28px}
+  .cactus:nth-child(2),.cactus:nth-child(4){display:none}
+  .mesa{height:190px}
+  .heat{bottom:140px}
+  #top{padding-bottom:220px}
+  .dr-feats{grid-template-columns:1fr}
+  #backTop{right:14px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG-спрайт иконок -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cactus" viewBox="0 0 24 24"><path d="M12 22V4M12 13H8a2 2 0 0 1-2-2V8M12 10h4a2 2 0 0 0 2-2V6M7 22h10"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2l2.9 6.26 6.6.57-5 4.4 1.5 6.47L12 16.9 5.99 19.7l1.5-6.47-5-4.4 6.6-.57L12 2z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M5 19a9 9 0 1 1 14 0M12 13l4-4"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h1M10 10h1M14 10h1M18 10h1M6 14h1M18 14h1M9 14h6"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><circle cx="15" cy="15" r="6"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><path d="M7 22l5-13 5 13M12 22v-9M5 4a10 10 0 0 1 14 0M8 7a6 6 0 0 1 8 0"/><circle cx="12" cy="10" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M15.5 8.5l-2.2 5.3-4.8 1.7 2.2-5.3 4.8-1.7z"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2c3 2 5 6 5 10l-5 4-5-4c0-4 2-8 5-10zM7 12l-3 4 4-1M17 12l3 4-4-1M12 16v5"/><circle cx="12" cy="9" r="1.6"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h5a4 4 0 0 0 4-4c0-3.5-4-6-9-6z"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6zM14 3v6h6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 20h20L12 3zM12 9v5"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></symbol>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container nav-in">
+    <a class="logo" href="#top" aria-label="DIMASIK.DEV — на главную">
+      <span class="logo-tile"><span class="logo-letter">D</span></span>
+      DIMASIK<b>.DEV</b>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" data-sec="catalog" href="#catalog">Каталог</a>
+      <a class="nav-link" data-sec="install" href="#install">Установка</a>
+      <a class="nav-link" data-sec="servers" href="#servers">Серверы</a>
+      <a class="nav-link" data-sec="faq" href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-p btn-sm nav-gh" data-gh-profile href="https://github.com/goroladuca-cloud" target="_blank" rel="noopener noreferrer">
+      <svg class="ic ic16"><use href="#i-github"></use></svg>GitHub
+    </a>
+    <a class="icon-btn nav-support" data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer" aria-label="Поддержка в Telegram" title="Бот поддержки — Developer huck bot">
+      <svg class="ic"><use href="#i-send"></use></svg>
+    </a>
+    <button id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+  </div>
+  <div id="navProgress"></div>
+  <div id="mobileMenu" class="mmenu">
+    <a class="m-link" href="#catalog">Каталог</a>
+    <a class="m-link" href="#install">Установка</a>
+    <a class="m-link" href="#servers">Серверы</a>
+    <a class="m-link" href="#faq">FAQ</a>
+    <a class="m-link" data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer">Поддержка · @beveloperhuck_bot</a>
+    <a class="m-link" data-blast-link href="https://www.blast.hk/members/611206/" target="_blank" rel="noopener noreferrer">Blast.hk · Dimasik_31</a>
+    <a class="btn btn-p" data-gh-profile href="https://github.com/goroladuca-cloud" target="_blank" rel="noopener noreferrer"><svg class="ic ic16"><use href="#i-github"></use></svg>GitHub профиль</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="top">
+  <div class="scene" aria-hidden="true">
+    <div class="stars plx" id="stars" data-speed="0.05"></div>
+    <div class="shoot"></div>
+    <div class="sun-wrap plx" data-speed="0.12"><div class="sun-disc"></div></div>
+    <div class="heat"></div>
+    <div class="mesa plx" data-speed="0.18"><svg viewBox="0 0 1440 260" preserveAspectRatio="none"><path fill="#43152b" d="M0 260V150H90L110 118H210L228 150H340V128L362 96H470L488 128V150H700L722 108H830L848 150H960V132L985 100H1080L1098 132V150H1320L1345 120H1440V260Z"/></svg></div>
+    <div class="mesa plx" data-speed="0.28"><svg viewBox="0 0 1440 260" preserveAspectRatio="none"><path fill="#2b0d18" d="M0 260V190H140L165 150H300L322 190H520L545 158H660L682 190H900L928 146H1060L1085 190H1260L1288 164H1440V260Z"/></svg></div>
+    <div class="mesa plx" data-speed="0.38"><svg viewBox="0 0 1440 260" preserveAspectRatio="none"><path fill="#170907" d="M0 260V226H180L210 206H420L450 226H760L795 210H1040L1070 226H1440V260Z"/></svg></div>
+    <div class="cacti plx" data-speed="0.38">
+      <svg class="cactus" style="left:5%;bottom:22px;width:110px;height:110px"><use href="#i-cactus"></use></svg>
+      <svg class="cactus" style="left:14%;bottom:30px;width:66px;height:66px"><use href="#i-cactus"></use></svg>
+      <svg class="cactus" style="right:6%;bottom:24px;width:124px;height:124px"><use href="#i-cactus"></use></svg>
+      <svg class="cactus" style="right:17%;bottom:34px;width:60px;height:60px"><use href="#i-cactus"></use></svg>
+    </div>
+  </div>
+
+  <div class="container hero-in">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="hero-eyebrow"><svg class="ic"><use href="#i-sun"></use></svg>Dimasik_31 · open-source · GitHub</span>
+        <h1>Скрипты и EXE<br>для <span class="grad">Arizona&nbsp;RP</span></h1>
+        <p class="hero-sub"><b>Lua-скрипты для MoonLoader</b> и утилиты для Windows от <b>Dimasik_31</b>: логеры для фракций, HUD, биндеры отыгровок и трекеры зарплаты. Открытый код и установка за пару минут — качай прямо с сайта, вопросы — в бота поддержки.</p>
+        <div class="hero-chips">
+          <span class="hchip"><i style="background:var(--cyan)"></i>SAMP 0.3.7</span>
+          <span class="hchip"><i style="background:var(--acid)"></i>MoonLoader 0.26</span>
+          <span class="hchip"><i style="background:var(--gold)"></i>MIT License</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-p" href="#catalog">Смотреть каталог<svg class="ic ic16"><use href="#i-right"></use></svg></a>
+          <a class="btn btn-g" data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer"><svg class="ic ic16"><use href="#i-send"></use></svg>Бот поддержки</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="count" data-key="dl" data-target="90050" data-suffix="+">90 050+</span><small>загрузок</small></div>
+          <div class="stat"><span class="count" data-key="stars" data-target="2034">2 034</span><small>звёзд GitHub</small></div>
+          <div class="stat"><span class="count" data-key="proj" data-target="9">9</span><small>проектов</small></div>
+          <div class="stat"><span class="count" data-key="srv" data-target="24">24</span><small>сервера</small></div>
+        </div>
+      </div>
+
+      <div class="term">
+        <div class="term-head">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="term-title">CNNSFPanel.lua — moonloader</span>
+          <span class="badge t-lua">LUA</span>
+        </div>
+        <div class="term-body"><div id="termCode" class="term-code" aria-label="Код скрипта CNNSF Log для MoonLoader"></div></div>
+        <div class="term-foot"><span class="pulse-dot"></span>moonloader · скрипт загружен<span class="term-keys">Ctrl+R — reload</span></div>
+        <button class="term-chip" data-open-project="cnnsf-log" title="Открыть CNNSF Log">
+          <svg class="ic ic16"><use href="#i-download"></use></svg>v1.0 · 10 ноя · /cnnsf
+        </button>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#catalog" aria-label="К каталогу"><svg class="ic"><use href="#i-chev"></use></svg></a>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track" id="mqTrack">
+    <span class="mq-item">MOONLOADER 0.26</span><span class="mq-item">SAMP 0.3.7</span><span class="mq-item">LUA 5.1</span><span class="mq-item">MIMGUI</span><span class="mq-item">SAMPFUNCS 5.4.1</span><span class="mq-item">ARIZONA RP</span><span class="mq-item">GITHUB RELEASES</span><span class="mq-item">OPEN SOURCE</span><span class="mq-item">MIT LICENSE</span>
+  </div>
+</div>
+
+<noscript><div class="noscript">Включи JavaScript — каталог, фильтры и релизы живут на нём 🌵</div></noscript>
+
+<main>
+<!-- КАТАЛОГ -->
+<section id="catalog" class="sec">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">// 01 · релизы</span>
+      <h2>Каталог проектов</h2>
+      <p>Проекты живут на GitHub: открытый код и changelog к каждой версии. Карточка с меткой <b style="color:var(--acid)">live</b> — уже в репозитории, <b>demo</b> — шаблон под будущий релиз.</p>
+    </div>
+    <div class="toolbar" data-reveal style="--d:.1s">
+      <div class="search">
+        <svg class="ic"><use href="#i-search"></use></svg>
+        <input id="searchInp" type="text" placeholder="Поиск: cnnsf, логер, биндер, лаунчер…" aria-label="Поиск по каталогу" autocomplete="off">
+        <button id="searchClear" aria-label="Очистить поиск"><svg class="ic ic16"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="chips" id="typeChips" role="group" aria-label="Фильтр по типу"></div>
+      <select id="sortSel" class="sortsel" aria-label="Сортировка">
+        <option value="pop">Популярные</option>
+        <option value="new">Сначала новые</option>
+        <option value="az">По алфавиту</option>
+      </select>
+    </div>
+    <div class="cat-count" data-reveal style="--d:.15s">Показано <b id="catCount">9 из 9</b> · «Скачать» сохраняет файл сразу, клик по карточке открывает детали</div>
+    <div class="cards" id="cardsGrid"></div>
+    <div class="empty" id="emptyState" hidden>
+      <svg class="ic"><use href="#i-cactus"></use></svg>
+      <h3>Ничего не найдено в пустыне</h3>
+      <p>Попробуй другой запрос или сбрось фильтры — кактусы тоже иногда прячутся.</p>
+      <button class="btn btn-g btn-sm" id="resetFilters">Сбросить фильтры</button>
+    </div>
+  </div>
+</section>
+
+<!-- УСТАНОВКА -->
+<section id="install" class="sec">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">// 02 · гайд</span>
+      <h2>Установка за пять минут</h2>
+      <p>От чистой игры до работающего скрипта — без магии и танцев с бубном. Выбери, что ставишь: Lua-скрипт или EXE-утилиту.</p>
+    </div>
+    <div class="tabs" role="tablist" data-reveal style="--d:.1s">
+      <button class="tab on" data-tab="lua" role="tab" aria-selected="true"><svg class="ic ic16"><use href="#i-file"></use></svg>Lua / MoonLoader</button>
+      <button class="tab" data-tab="exe" role="tab" aria-selected="false"><svg class="ic ic16"><use href="#i-box"></use></svg>EXE-утилиты</button>
+    </div>
+    <div class="install-grid">
+      <div class="steps" id="stepsPanel" data-reveal style="--d:.15s"></div>
+      <aside class="aside">
+        <div class="a-card" data-reveal style="--d:.2s">
+          <h5><svg class="ic ic14"><use href="#i-shield"></use></svg>Требования</h5>
+          <ul class="req">
+            <li><svg class="ic"><use href="#i-check"></use></svg>GTA San Andreas (образ 1.0 US)</li>
+            <li><svg class="ic"><use href="#i-check"></use></svg>SAMP 0.3.7 / Arizona Launcher</li>
+            <li><svg class="ic"><use href="#i-check"></use></svg>MoonLoader 0.26.5+</li>
+            <li><svg class="ic"><use href="#i-check"></use></svg>SAMPFUNCS 5.4.1</li>
+            <li><svg class="ic"><use href="#i-check"></use></svg>mimgui (идёт в комплекте)</li>
+            <li><svg class="ic"><use href="#i-check"></use></svg>Windows 10/11 — для EXE</li>
+          </ul>
+        </div>
+        <div class="a-card a-test" data-reveal style="--d:.28s">
+          <h5><svg class="ic ic14"><use href="#i-term"></use></svg>Проверочный скрипт</h5>
+          <p>Не уверен, что MoonLoader работает? Скачай крошечный <b>dimasik_check.lua</b>: при загрузке он напишет в чат «MoonLoader работает», а команда <b>/dcheck</b> покажет версию.</p>
+          <button class="btn btn-p btn-sm" id="testDl"><svg class="ic ic16"><use href="#i-download"></use></svg>Скачать dimasik_check.lua</button>
+        </div>
+        <div class="a-card a-warn" data-reveal style="--d:.36s">
+          <h5><svg class="ic ic14"><use href="#i-alert"></use></svg>Честное предупреждение</h5>
+          <p>Здесь только QoL-инструменты: логеры, HUD, биндеры, трекеры. Никаких читов и вмешательства в трафик игры. Но любое стороннее ПО используй на свой риск — правила серверов могут меняться.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- СЕРВЕРЫ -->
+<section id="servers" class="sec">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">// 03 · покрытие</span>
+      <h2>Совместимость с серверами</h2>
+      <p>Скрипты работают на серверах Arizona RP · SAMP 0.3.7 · PC-версия и Arizona Launcher. Наведи на сервер, чтобы увидеть статус проверки.</p>
+    </div>
+    <div class="legend" data-reveal style="--d:.1s">
+      <span><i class="sdot ok"></i>протестировано</span>
+      <span><i class="sdot wip"></i>проверяется</span>
+    </div>
+    <div class="srv-grid" id="serverGrid" data-reveal style="--d:.15s"></div>
+    <p class="srv-note" data-reveal style="--d:.2s">Не видишь свой сервер или что-то работает криво? <a data-gh-issues href="https://github.com/goroladuca-cloud/CNNSFPanel.lua/issues" target="_blank" rel="noopener noreferrer">Открой Issue</a> или напиши в <a data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer">бота поддержки</a>.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">// 04 · faq</span>
+      <h2>Вопросы из пустыни</h2>
+      <p>Самое частое из Issues и лички. Если ответа нет — пиши в <a data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer">бота поддержки @beveloperhuck_bot</a>.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open" data-reveal>
+        <button class="faq-q" aria-expanded="true"><span>Это читы? Меня могут забанить?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Нет. В каталоге только QoL-инструменты: логеры, HUD, биндеры отыгровок, трекеры зарплаты. Они не меняют трафик игры и не дают игрового преимущества. Но правила серверов о стороннем ПО могут меняться — используй на свой риск и загляни в правила Arizona RP перед установкой.</p></div></div>
+      </div>
+      <div class="faq-item" data-reveal style="--d:.05s">
+        <button class="faq-q" aria-expanded="false"><span>Антивирус ругается на .exe. Это вирус?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Скорее всего, ложное срабатывание: эвристики не любят программы с глобальными хоткеями и захватом экрана. Все исходники открыты, exe собираются GitHub Actions из того же кода. Проверь файл на VirusTotal и сверь SHA-256 с суммой в релизе. Если детектов больше трёх — напиши в Issues.</p></div></div>
+      </div>
+      <div class="faq-item" data-reveal style="--d:.1s">
+        <button class="faq-q" aria-expanded="false"><span>Скрипт не загружается. Что делать?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Пройдись по чек-листу: файл лежит в <code>moonloader/</code> (не в подпапке), MoonLoader 0.26+, SAMPFUNCS установлен, игра — чистая GTA SA. Нажми <code>Ctrl+R</code> в игре. Не помогло — открой <code>moonloader/moonloader.log</code>: последняя строка укажет на ошибку. Приложи лог к Issue — так я починю быстрее всего.</p></div></div>
+      </div>
+      <div class="faq-item" data-reveal style="--d:.15s">
+        <button class="faq-q" aria-expanded="false"><span>Как обновить скрипт до новой версии?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Скачай новый .lua с сайта и замени старый файл — конфиги в <code>moonloader/config/</code> сохранятся. Подпишись на релизы через <code>Watch → Custom → Releases</code> на GitHub, чтобы не пропустить обновления.</p></div></div>
+      </div>
+      <div class="faq-item" data-reveal style="--d:.2s">
+        <button class="faq-q" aria-expanded="false"><span>Работает с Arizona Launcher? А на телефоне?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>С лаунчером — да: путь к игре он показывает в настройках, ставь MoonLoader туда. Мобильная версия Arizona не поддерживается: MoonLoader и SAMPFUNCS существуют только на PC.</p></div></div>
+      </div>
+      <div class="faq-item" data-reveal style="--d:.25s">
+        <button class="faq-q" aria-expanded="false"><span>Как предложить фичу или сообщить о баге?</span><svg class="ic"><use href="#i-plus"></use></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Открой Issue в репозитории проекта: опиши шаги, приложи скриншот или <code>moonloader.log</code>. Быстрый вопрос — <a data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer">бот поддержки @beveloperhuck_bot</a>. Pull request'ы с кодом — отдельное спасибо.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec" style="padding-top:0">
+  <div class="container">
+    <div class="cta" data-reveal>
+      <svg class="ic cta-sun" style="width:46px;height:46px"><use href="#i-sun"></use></svg>
+      <div class="cta-txt">
+        <h3>Есть идея или нашёл баг?</h3>
+        <p>Открой Issue на GitHub или напиши в бота поддержки Developer huck bot — отвечаю быстро.</p>
+      </div>
+      <div class="cta-btns">
+        <a class="btn btn-p" data-gh-issues href="https://github.com/goroladuca-cloud/CNNSFPanel.lua/issues" target="_blank" rel="noopener noreferrer"><svg class="ic ic16"><use href="#i-issue"></use></svg>Открыть Issue</a>
+        <a class="btn btn-g" data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer"><svg class="ic ic16"><use href="#i-send"></use></svg>Бот поддержки</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="#top"><span class="logo-tile"><span class="logo-letter">D</span></span>DIMASIK<b>.DEV</b></a>
+        <p>Открытые скрипты и утилиты для Arizona Role Play от Dimasik_31. Код — на GitHub, поддержка — в Telegram, профиль — на Blast.hk.</p>
+        <div class="socials">
+          <a class="icon-btn" data-gh-profile href="https://github.com/goroladuca-cloud" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub — goroladuca-cloud"><svg class="ic"><use href="#i-github"></use></svg></a>
+          <a class="icon-btn" data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer" aria-label="Бот поддержки" title="Developer huck bot — поддержка"><svg class="ic"><use href="#i-send"></use></svg></a>
+          <a class="icon-btn" data-blast-link href="https://www.blast.hk/members/611206/" target="_blank" rel="noopener noreferrer" aria-label="Blast.hk" title="Blast.hk — Dimasik_31"><svg class="ic"><use href="#i-chat"></use></svg></a>
+          <a class="icon-btn" data-gh-repos href="https://github.com/goroladuca-cloud?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="Репозитории" title="Все репозитории"><svg class="ic"><use href="#i-folder"></use></svg></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h5>Разделы</h5>
+        <a href="#catalog">Каталог</a><a href="#install">Установка</a><a href="#servers">Серверы</a><a href="#faq">FAQ</a>
+      </div>
+      <div class="f-col">
+        <h5>Проекты</h5>
+        <button data-open-project="cnnsf-log">CNNSF Log</button>
+        <button data-open-project="sunset-hud">Sunset HUD</button>
+        <button data-open-project="desert-binder">Desert Binder</button>
+        <button data-open-project="cactus-launcher">Cactus Launcher</button>
+      </div>
+      <div class="f-col">
+        <h5>Контакты и ресурсы</h5>
+        <a data-bot-link href="https://t.me/beveloperhuck_bot" target="_blank" rel="noopener noreferrer">Бот поддержки · Telegram</a>
+        <a data-blast-link href="https://www.blast.hk/members/611206/" target="_blank" rel="noopener noreferrer">Blast.hk · Dimasik_31</a>
+        <a data-gh-repos href="https://github.com/goroladuca-cloud?tab=repositories" target="_blank" rel="noopener noreferrer">Все репозитории</a>
+        <a href="https://github.com/goroladuca-cloud/CNNSFPanel.lua" target="_blank" rel="noopener noreferrer">CNNSFPanel.lua</a>
+        <a data-gh-issues href="https://github.com/goroladuca-cloud/CNNSFPanel.lua/issues" target="_blank" rel="noopener noreferrer">Сообщить о баге</a>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <p>Проект не аффилирован с Arizona Role Play. GTA San Andreas — собственность Rockstar Games. Все инструменты распространяются «как есть» под лицензией MIT.</p>
+      <span>© <span id="year">2026</span> Dimasik_31 · goroladuca-cloud</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="Наверх"><svg class="ic"><use href="#i-up"></use></svg></button>
+<div id="drawerOverlay"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-label="Релиз проекта"></aside>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* ================= ДАННЫЕ ================= */
+const GH_USER = 'goroladuca-cloud';                       // твой GitHub
+const TG_BOT = 'https://t.me/beveloperhuck_bot';          // бот поддержки
+const BLAST_PROFILE = 'https://www.blast.hk/members/611206/'; // профиль Blast.hk
+const TYPE = {
+  lua:{label:'LUA', cls:'t-lua'},
+  exe:{label:'EXE', cls:'t-exe'},
+  lib:{label:'LIB', cls:'t-lib'}
+};
+const PROJECTS = [
+  /* ★ ТВОЙ РЕАЛЬНЫЙ ПРОЕКТ — файл скачивается прямо с сайта */
+  {id:'cnnsf-log',name:'CNNSF Log',type:'lua',icon:'folder',ver:'1.0',d:'2026-11-10',dl:0,stars:0,repo:'CNNSFPanel.lua',
+   pin:true,live:true,noRel:true,
+   fileUrl:'https://raw.githubusercontent.com/goroladuca-cloud/CNNSFPanel.lua/main/CNNSFPanel.lua',
+   tag:'Логер для лидеров: пишет каждый /invite и /setrank, ловит принятые инвайты из чата и показывает всё в ImGui-панели.',
+   about:'Панель для гос. структур: перехватывает /invite и /setrank, ведёт списки инвайтов и повышений с ником, временем и статусом, отмечает принятые приглашения по сообщениям чата. Статистика за сессию, очистка списков в один клик. Открывается командой /cnnsf.',
+   feats:['Лог /invite и /setrank','Статусы: принят / ожидает','Счётчики за сессию','Панель /cnnsf на mimgui'],
+   req:['MoonLoader 0.26+','SAMPFUNCS','mimgui','encoding (lib)'],
+   path:'GTA San Andreas/moonloader/CNNSFPanel.lua',file:'CNNSFPanel.lua',size:'9 KB',
+   log:[{v:'1.0',d:'2026-11-10',items:['Первая версия: лог /invite и /setrank','ImGui-панель со статистикой и очисткой','Отметка принятых инвайтов по сообщениям чата']}]},
+  /* ↓ demo-карточки: шаблоны под будущие проекты. Создашь репозиторий — убери demo:true */
+  {id:'sunset-hud',name:'Sunset HUD',type:'lua',icon:'gauge',ver:'2.4.1',d:'2026-12-03',dl:18400,stars:412,repo:'sunset-hud',demo:true,
+   tag:'Кастомный HUD: спидометр, топливо, payday-таймер и пинг в одном лёгком оверлее.',
+   about:'Лёгкий оверлей на mimgui: всё, что нужно в рейсе — скорость, топливо, деньги на руках, таймер до payday и сетевая статистика. Перетаскивай виджеты мышью, темы переключаются на лету, позиции сохраняются в конфиг.',
+   feats:['Спидометр и одометр','Таймер до payday','Пинг / FPS / потери','Темы и drag&drop виджетов'],
+   req:['MoonLoader 0.26+','SAMPFUNCS 5.4.1','mimgui'],
+   path:'GTA San Andreas/moonloader/sunset_hud.lua',file:'sunset_hud.lua',size:'84 KB',sha:'f3a9c2e8b1d47a05',
+   log:[{v:'2.4.1',d:'2026-12-03',items:['Починил мерцание спидометра на Chandler и Mesa','Позиции виджетов сохраняются между сессиями','Снизил нагрузку на кадр в 2 раза']},
+        {v:'2.4.0',d:'2026-11-21',items:['Тема «Mesa Night» и настройка прозрачности','Таймер payday с уведомлением в чат']}]},
+  {id:'desert-binder',name:'Desert Binder',type:'lua',icon:'keys',ver:'3.1.0',d:'2026-11-28',dl:12950,stars:356,repo:'desert-binder',demo:true,
+   tag:'Биндер отыгровок и команд: /me, /do, /todo, хоткеи и профили под каждую фракцию.',
+   about:'Менеджер отыгровок для RP: собирай цепочки /me, /do, /todo с задержками, вешай на хоткеи, держи отдельные профили под фракции. Экспорт в JSON — делись сборкой с друзьями.',
+   feats:['Профили фракций','Хоткеи без конфликтов','Импорт / экспорт JSON','Задержки между строками'],
+   req:['MoonLoader 0.26+','SAMPFUNCS 5.4.1','mimgui'],
+   path:'GTA San Andreas/moonloader/desert_binder.lua',file:'desert_binder.lua',size:'122 KB',sha:'9c41e7a2d8b3f610',
+   log:[{v:'3.1.0',d:'2026-11-28',items:['Профили под фракции с быстрым переключением','Импорт/экспорт биндов в JSON','Защита от двойного срабатывания хоткеев']},
+        {v:'3.0.2',d:'2026-11-02',items:['Фикс краша при пустом конфиге','Поддержка mimgui 1.8']}]},
+  {id:'payday-tracker',name:'Payday Tracker',type:'lua',icon:'coins',ver:'1.8.2',d:'2026-11-15',dl:9800,stars:201,repo:'payday-tracker',demo:true,
+   tag:'Считает зарплату за сессию, ведёт историю payday и напоминает, когда пора на работу.',
+   about:'Считает каждое поступление зарплаты, показывает доход за час и за сессию, строит историю по дням и выгружает CSV. Напомнит, что до payday пять минут — успеешь доехать.',
+   feats:['История по дням','Экспорт в CSV','Уведомления в чат','Виджет дохода за час'],
+   req:['MoonLoader 0.26+','SAMPFUNCS 5.4.1','mimgui'],
+   path:'GTA San Andreas/moonloader/payday_tracker.lua',file:'payday_tracker.lua',size:'96 KB',sha:'b7d20f94a5c8e133',
+   log:[{v:'1.8.2',d:'2026-11-15',items:['Корректный учёт премий и штрафов','Экспорт истории в CSV']},
+        {v:'1.8.0',d:'2026-10-27',items:['Виджет дохода за час','История по дням с графиком']}]},
+  {id:'radio-tools',name:'Radio Tools',type:'lua',icon:'radio',ver:'1.3.0',d:'2026-10-30',dl:7300,stars:164,repo:'radio-tools',demo:true,
+   tag:'Шаблоны докладов для гос. структур: /r, /d, /gov с автоподстановкой ника и должности.',
+   about:'Доклады в рацию и департамент по одному нажатию: шаблоны с автоподстановкой ника, должности и кода юнита. Кулдауны не дадут заспамить эфир.',
+   feats:['Шаблоны /r и /d','Автоподстановка','Кулдауны per-шаблон','Чёрный список фраз'],
+   req:['MoonLoader 0.26+','SAMPFUNCS 5.4.1','mimgui'],
+   path:'GTA San Andreas/moonloader/radio_tools.lua',file:'radio_tools.lua',size:'71 KB',sha:'e15a83c6f092d4b7',
+   log:[{v:'1.3.0',d:'2026-10-30',items:['Шаблоны /gov и автоподстановка кода юнита','Кулдауны настраиваются per-шаблон']},
+        {v:'1.2.1',d:'2026-10-08',items:['Фикс дублирования докладов при лагах']}]},
+  {id:'route-navigator',name:'Route Navigator',type:'lua',icon:'compass',ver:'1.1.4',d:'2026-11-06',dl:5600,stars:118,repo:'route-navigator',demo:true,
+   tag:'GPS-метки до больниц, автосалонов, работ и складов — прямо на карте и радаре.',
+   about:'База из 120+ полезных точек на всех серверах: больницы, автосалоны, работы, склады, СТО. Ставь метку из ImGui-меню — маршрут появится на радаре.',
+   feats:['120+ точек','Категории и поиск','Маршрут на радаре','Свои точки с сохранением'],
+   req:['MoonLoader 0.26+','SAMPFUNCS 5.4.1','mimgui'],
+   path:'GTA San Andreas/moonloader/route_navigator.lua',file:'route_navigator.lua',size:'103 KB',sha:'47f0b9d1c3a82e56',
+   log:[{v:'1.1.4',d:'2026-11-06',items:['Добавлены точки складов Red-Rock и Yuma','Поиск по названию в меню']},
+        {v:'1.1.0',d:'2026-09-30',items:['Пользовательские точки с сохранением','Категории: работы, гос, сервисы']}]},
+  {id:'cactus-launcher',name:'Cactus Launcher',type:'exe',icon:'rocket',ver:'0.9.4',beta:true,d:'2026-12-01',dl:14200,stars:287,repo:'cactus-launcher',demo:true,
+   tag:'Лаунчер сборок: профили MoonLoader, автообновление скриптов из GitHub-релизов и бэкапы в один клик.',
+   about:'Одна программа вместо папки с архивами: профили сборок под разные серверы, обновление скриптов прямо из GitHub-релизов, бэкапы и откат в один клик. Открытый код, автообновление через Releases.',
+   feats:['Профили сборок','Автообновление из Releases','Бэкап moonloader/','Тёмная тема Sunset'],
+   req:['Windows 10/11 x64','.NET не требуется','Права админа не нужны'],
+   path:'C:/Games/CactusLauncher/CactusLauncher.exe',file:'CactusLauncher.exe',size:'6.8 MB',sha:'a2c94e07d5f18b63',
+   log:[{v:'0.9.4',d:'2026-12-01',items:['Автообновление утилит из GitHub Releases','Бэкап и откат сборки в один клик','Тёмная тема в стиле Sunset']},
+        {v:'0.9.0',d:'2026-11-10',items:['Профили сборок под серверы','Первый публичный бета-релиз']}]},
+  {id:'samp-fixer',name:'SAMP Fixer',type:'exe',icon:'wrench',ver:'1.2.0',d:'2026-11-20',dl:11100,stars:243,repo:'samp-fixer',demo:true,
+   tag:'Диагностика и починка связки GTA SA + SAMP + MoonLoader: Visual C++, .asi-конфликты, кривые пути.',
+   about:'Когда игра падает при входе, а скрипты молчат: утилита проверяет Visual C++, находит конфликтующие .asi, чинит пути и собирает отчёт, который можно приложить к Issue.',
+   feats:['Проверка Visual C++','Поиск конфликтующих .asi','Отчёт для Issue','Проверка путей игры'],
+   req:['Windows 10/11','Запуск от администратора'],
+   path:'C:/Games/SampFixer/SampFixer.exe',file:'SampFixer.exe',size:'3.1 MB',sha:'d8b3f51a92c47e08',
+   log:[{v:'1.2.0',d:'2026-11-20',items:['Детект конфликтующих .asi и dinput8','Отчёт для Issue одним файлом']},
+        {v:'1.1.0',d:'2026-10-15',items:['Проверка и установка Visual C++ 2013–2022']}]},
+  {id:'mesa-shots',name:'Mesa Shots',type:'exe',icon:'camera',ver:'2.0.3',d:'2026-10-12',dl:6400,stars:97,repo:'mesa-shots',demo:true,
+   tag:'Скриншоты по хоткею с водяным знаком сервера, датой и ником. Папки по серверам автоматически.',
+   about:'Скриншоты для отчётов и заявок: хоткей ловит кадр даже в полноэкранной игре, аккуратно подписывает сервер, ник и время, раскладывает по папкам. Никакого оверлея и хуков — чистый WinAPI.',
+   feats:['Хоткей без оверлея','Водяной знак','Автопапки по серверам','PNG / JPG качество'],
+   req:['Windows 10/11 x64','GTA SA в любом режиме'],
+   path:'C:/Games/MesaShots/MesaShots.exe',file:'MesaShots.exe',size:'2.4 MB',sha:'61e8c4a0b7d29f35',
+   log:[{v:'2.0.3',d:'2026-10-12',items:['Захват в полноэкранном режиме без мерцания','Настройка качества JPG']},
+        {v:'2.0.0',d:'2026-09-21',items:['Водяной знак: сервер, ник, время','Автопапки по серверам']}]},
+  {id:'desert-ui',name:'desert-ui',type:'lib',icon:'palette',ver:'1.0.7',d:'2026-11-25',dl:4300,stars:156,repo:'desert-ui',demo:true,
+   tag:'Библиотека тем mimgui в пустынном стиле: палитры, скругления, шрифты — подключай в свои скрипты.',
+   about:'Палитры «Sunset», «Mesa Night», «Saguaro» и «Overheat» для mimgui: токены цветов, скругления, отступы и хелперы виджетов. Подключается одной строкой — твои скрипты выглядят как часть экосистемы.',
+   feats:['4 готовые темы','Токены цветов','Хелперы виджетов','Совместима с mimgui 1.x'],
+   req:['mimgui 1.x','Lua 5.1 (MoonLoader)'],
+   path:'GTA San Andreas/moonloader/lib/desert_ui.lua',file:'desert_ui.lua',size:'41 KB',sha:'c07d92e4a1b65f89',
+   log:[{v:'1.0.7',d:'2026-11-25',items:['Тема «Overheat» и токены danger/warning','Хелперы для табов и тултипов']},
+        {v:'1.0.3',d:'2026-10-19',items:['Совместимость с mimgui 1.8','Фикс скруглений на DPI > 100%']}]}
+];
+const SERVERS = [
+  ['01','Tucson','ok'],['02','Scottdale','ok'],['03','Chandler','ok'],['04','Brainburg','ok'],
+  ['05','Saint Rose','ok'],['06','Mesa','ok'],['07','Red Rock','ok'],['08','Yuma','ok'],
+  ['09','Surprise','ok'],['10','Prescott','ok'],['11','Glendale','ok'],['12','Kingman','ok'],
+  ['13','Winslow','ok'],['14','Payson','ok'],['15','Gilbert','ok'],['16','Show Low','ok'],
+  ['17','Casa Grande','ok'],['18','Page','ok'],['19','Sun City','ok'],['20','Holiday','wip'],
+  ['21','Wednesday','wip'],['22','Yava','ok'],['23','Faraway','ok'],['24','Bumble Bee','ok']
+];
+const COPY = {
+  tree:'GTA San Andreas/\n├─ gta_sa.exe\n├─ dinput8.dll        ← ASI Loader\n├─ MoonLoader.asi\n├─ SAMPFUNCS.asi\n└─ moonloader/\n   ├─ config/\n   ├─ lib/\n   └─ CNNSFPanel.lua  ← твои скрипты здесь',
+  luaPath:'GTA San Andreas/moonloader/CNNSFPanel.lua',
+  exeCmd:'CactusLauncher.exe --profile tucson --autoupdate'
+};
+const STEPS = {
+  lua:[
+    {t:'Подготовь игру',p:'Нужна чистая GTA San Andreas и SAMP 0.3.7. Играешь через Arizona Launcher? Он уже всё установил — просто открой настройки лаунчера и запомни путь к папке игры.'},
+    {t:'Поставь MoonLoader и SAMPFUNCS',p:'Скачай MoonLoader 0.26.5 и SAMPFUNCS 5.4.1 с форума Blast.hk и распакуй архивы в корень игры, рядом с gta_sa.exe. Если .asi не подхватываются — добавь Ultimate ASI Loader (dinput8.dll).',code:'tree',codeLabel:'как должна выглядеть папка'},
+    {t:'Скачай .lua с сайта',p:'В каталоге нажми «Скачать» у нужного скрипта — файл .lua сохранится сразу в папку «Загрузки», без переходов на страницу с кодом. Исходники всегда можно посмотреть в репозитории.'},
+    {t:'Положи скрипт в moonloader/',p:'Скопируй .lua в папку moonloader. Конфиги и темы скрипт создаст сам в moonloader/config/ при первом запуске — ничего править вручную не нужно.',code:'luaPath',codeLabel:'пример пути'},
+    {t:'Запусти и проверь',p:'Зайди на любой сервер Arizona: в чате появится сообщение о загрузке скрипта. Панель CNNSF Log открывается командой /cnnsf, у других скриптов команда указана в описании.',note:'Ctrl+R перезагружает скрипты без выхода из игры. Если скрипт молчит — открой moonloader/moonloader.log: там будет причина.',tone:'ok'}
+  ],
+  exe:[
+    {t:'Скачай утилиту из Releases',p:'В каталоге выбери утилиту с бейджем EXE и скачай файл из Assets последнего релиза. Установка не нужна — это портативные программы.'},
+    {t:'Пройди SmartScreen',p:'Windows может показать «Система защитила ваш компьютер». Нажми «Подробнее» → «Выполнить в любом случае».',note:'Утилиты не подписаны платным EV-сертификатом — это нормально для open-source. Исходники открыты, сборки идут через GitHub Actions.',tone:'warn'},
+    {t:'Проверь антивирусом',p:'Компилированные утилиты с хоткеями иногда дают ложные срабатывания. Загрузи файл на VirusTotal и, если сработали только 1–3 эвристики, добавь папку в исключения.',note:'Больше трёх детектов? Не запускай файл и открой Issue — разберёмся вместе.',tone:'warn'},
+    {t:'Запусти рядом с игрой',p:'Утилиты работают поверх окна GTA SA. Запускай их после входа на сервер; список хоткеев и флагов есть в README каждого проекта.',code:'exeCmd',codeLabel:'пример запуска'},
+    {t:'Включи автообновление',p:'Cactus Launcher сам следит за релизами и обновляет утилиты. Либо нажми Watch → Custom → Releases на GitHub, чтобы получать уведомления о новых версиях.',note:'Готово. Профили и бэкапы лаунчера лежат рядом с exe — их можно копировать между ПК.',tone:'ok'}
+  ]
+};
+const LUA_CHECK = `script_name("dimasik_check")
+script_author("Dimasik_31")
+script_version("1.0.0")
+
+require "lib.moonloader"
+
+function main()
+  while not isSampAvailable() do wait(100) end
+  sampAddChatMessage("{A4E34A}[Dimasik]{FFFFFF} MoonLoader работает! Скрипты загружаются.", -1)
+  sampRegisterChatCommand("dcheck", function()
+    sampAddChatMessage("{FFB347}[Dimasik]{FFFFFF} Проверка пройдена. MoonLoader v" .. tostring(getMoonloaderVersion()), -1)
+  end)
+  while true do wait(0) end
+end
+`;
+/* ================= ХЕЛПЕРЫ ================= */
+const $ = id => document.getElementById(id);
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = n => n.toLocaleString('ru-RU');
+const MS = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const MF = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const shortDate = iso => { const [y,m,d] = iso.split('-'); return (+d)+' '+MS[+m-1]; };
+const fullDate = iso => { const [y,m,d] = iso.split('-'); return (+d)+' '+MF[+m-1]+' '+y; };
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const ic = (n,c) => '<svg class="ic '+(c||'')+'" aria-hidden="true"><use href="#i-'+n+'"></use></svg>';
+const repoUrl = p => 'https://github.com/'+GH_USER+'/'+p.repo;
+const relUrl = p => repoUrl(p)+'/releases/latest';
+const dlUrl = p => p.fileUrl || repoUrl(p)+'/releases/download/v'+p.ver+'/'+p.file;
+const zipUrl = p => p.noRel ? repoUrl(p)+'/archive/refs/heads/main.zip' : repoUrl(p)+'/archive/refs/tags/v'+p.ver+'.zip';
+/* ссылки из констант — меняешь в одном месте */
+document.querySelectorAll('[data-gh-profile]').forEach(a => a.href = 'https://github.com/'+GH_USER);
+document.querySelectorAll('[data-gh-repos]').forEach(a => a.href = 'https://github.com/'+GH_USER+'?tab=repositories');
+document.querySelectorAll('[data-gh-issues]').forEach(a => a.href = 'https://github.com/'+GH_USER+'/CNNSFPanel.lua/issues');
+document.querySelectorAll('[data-bot-link]').forEach(a => a.href = TG_BOT);
+document.querySelectorAll('[data-blast-link]').forEach(a => a.href = BLAST_PROFILE);
+/* ================= TOASTS ================= */
+function toast(msg, icon, tone){
+  const box = $('toasts');
+  while (box.children.length >= 3) box.removeChild(box.firstChild);
+  const t = document.createElement('div');
+  t.className = 'toast '+(tone||'ok');
+  t.innerHTML = ic(icon||'check','ic16')+'<span>'+msg+'</span>';
+  box.appendChild(t);
+  requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>t.remove(),320); }, 2600);
+}
+function copyOk(){ toast('Скопировано в буфер обмена','copy','ok'); }
+function legacyCopy(v){
+  const ta = document.createElement('textarea');
+  ta.value = v; ta.style.cssText = 'position:fixed;opacity:0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); copyOk(); }
+  catch(e){ toast('Не удалось скопировать — выдели вручную','alert','err'); }
+  ta.remove();
+}
+function copyText(v){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(v).then(copyOk, ()=>legacyCopy(v));
+  } else legacyCopy(v);
+}
+/* ================= ПРЯМОЕ СКАЧИВАНИЕ ФАЙЛА ================= */
+function saveBlob(blob, name){
+  const obj = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = obj; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(obj), 4000);
+}
+function directDownload(url, name, id){
+  toast('Скачиваю '+name+'…','download','info');
+  fetch(url, {cache:'no-store'})
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.blob(); })
+    .then(blob=>{
+      saveBlob(blob, name);
+      bump(id, name+' сохранён — проверь папку «Загрузки»','ok');
+    })
+    .catch(()=>{
+      window.open(url, '_blank', 'noopener');
+      toast('Прямое скачивание недоступно — открыл файл на GitHub, сохрани через Ctrl+S','alert','warn');
+    });
+}
+/* ================= КАТАЛОГ ================= */
+const state = { q:'', type:'all', sort:'pop' };
+const grid = $('cardsGrid');
+function badgesHTML(p){
+  const T = TYPE[p.type];
+  return '<span class="badge '+T.cls+'">'+T.label+'</span><span class="ver">v'+p.ver+'</span>'
+    +(p.beta?'<span class="beta">beta</span>':'')
+    +(p.live?'<span class="live">live</span>':'')
+    +(p.demo?'<span class="demo-tag">demo</span>':'');
+}
+function cardHTML(p,i){
+  const T = TYPE[p.type];
+  const dlBtn = p.fileUrl
+    ? '<button class="btn btn-p btn-sm card-dl" data-dl-file="'+p.file+'" data-dl-url="'+p.fileUrl+'" data-dl-id="'+p.id+'" title="Сохранить '+p.file+'">'+ic('download','ic16')+'Скачать</button>'
+    : '<button class="btn btn-p btn-sm card-dl">'+ic('download','ic16')+'Скачать</button>';
+  return '<article class="card '+T.cls+'" data-id="'+p.id+'" tabindex="0" role="button" aria-label="'+p.name+' — открыть релиз" style="--d:'+(i*45)+'ms">'
+    +'<div class="card-top"><div class="tile '+T.cls+'">'+ic(p.icon,'ic22')+'</div>'
+    +'<div class="card-badges">'+badgesHTML(p)+'</div></div>'
+    +'<h3>'+p.name+'</h3><p class="card-tag">'+p.tag+'</p>'
+    +'<div class="card-feats">'+p.feats.slice(0,3).map(f=>'<span>'+f+'</span>').join('')+'</div>'
+    +'<div class="card-meta"><span>'+ic('download','ic14 dl')+fmt(p.dl)+'</span><span>'+ic('star','ic14 st')+fmt(p.stars)+'</span><span class="card-date">'+ic('clock','ic14')+shortDate(p.d)+'</span></div>'
+    +'<div class="card-actions">'+dlBtn
+    +'<a class="icon-btn" href="'+repoUrl(p)+'" target="_blank" rel="noopener noreferrer" aria-label="'+p.name+' на GitHub" title="Репозиторий">'+ic('github')+'</a></div></article>';
+}
+function filtered(){
+  let list = PROJECTS.filter(p => state.type==='all' || p.type===state.type);
+  if (state.q){
+    const q = state.q.toLowerCase();
+    list = list.filter(p => (p.name+' '+p.tag+' '+p.feats.join(' ')+' '+TYPE[p.type].label).toLowerCase().includes(q));
+  }
+  const cmp = state.sort==='pop' ? (a,b)=>b.dl-a.dl
+    : state.sort==='new' ? (a,b)=>b.d.localeCompare(a.d)
+    : (a,b)=>a.name.localeCompare(b.name,'ru');
+  list.sort((a,b)=>((b.pin?1:0)-(a.pin?1:0)) || cmp(a,b));
+  return list;
+}
+function renderCards(){
+  const list = filtered();
+  grid.innerHTML = list.map(cardHTML).join('');
+  $('emptyState').hidden = list.length>0;
+  $('catCount').textContent = list.length+' из '+PROJECTS.length;
+}
+function renderChips(){
+  const defs = [['all','Все'],['lua','Lua-скрипты'],['exe','EXE-утилиты'],['lib','Библиотеки']];
+  $('typeChips').innerHTML = defs.map(([k,label])=>{
+    const n = k==='all' ? PROJECTS.length : PROJECTS.filter(p=>p.type===k).length;
+    const on = state.type===k;
+    return '<button class="chip'+(on?' on':'')+'" data-type="'+k+'" aria-pressed="'+on+'">'+label+'<span>'+n+'</span></button>';
+  }).join('');
+}
+$('typeChips').addEventListener('click', e=>{
+  const c = e.target.closest('[data-type]');
+  if (!c) return;
+  state.type = c.dataset.type; renderChips(); renderCards();
+});
+$('searchInp').addEventListener('input', e=>{
+  state.q = e.target.value.trim();
+  $('searchClear').classList.toggle('show', !!state.q);
+  renderCards();
+});
+$('searchClear').addEventListener('click', ()=>{
+  state.q=''; $('searchInp').value=''; $('searchClear').classList.remove('show');
+  renderCards(); $('searchInp').focus();
+});
+$('sortSel').addEventListener('change', e=>{ state.sort = e.target.value; renderCards(); });
+$('resetFilters').addEventListener('click', ()=>{
+  state.q=''; state.type='all'; state.sort='pop';
+  $('searchInp').value=''; $('sortSel').value='pop'; $('searchClear').classList.remove('show');
+  renderChips(); renderCards(); toast('Фильтры сброшены','check','info');
+});
+grid.addEventListener('click', e=>{
+  if (e.target.closest('a') || e.target.closest('[data-dl-file]')) return;
+  const card = e.target.closest('[data-id]');
+  if (card) openDrawer(card.dataset.id);
+});
+grid.addEventListener('keydown', e=>{
+  if (e.key!=='Enter' && e.key!==' ') return;
+  const card = e.target.closest('[data-id]');
+  if (card && e.target === card){ e.preventDefault(); openDrawer(card.dataset.id); }
+});
+/* ================= DRAWER ================= */
+const drawer = $('drawer'), overlay = $('drawerOverlay');
+let currentId = null, lastFocus = null;
+function assetRow(p, main){
+  const T = TYPE[p.type];
+  if (main){
+    const sub = p.noRel
+      ? p.size+' · ветка main · скачается сразу'
+      : p.size+' · SHA-256 <span class="sha" data-copy="'+p.sha+'" title="Скопировать контрольную сумму">'+p.sha+'</span>';
+    const attrs = p.fileUrl
+      ? 'data-dl-file="'+p.file+'" data-dl-url="'+p.fileUrl+'" data-dl-id="'+p.id+'"'
+      : 'data-asset="'+p.id+'"';
+    return '<div class="asset '+T.cls+'">'+ic(p.type==='exe'?'box':'file')
+      +'<div><div class="asset-name">'+p.file+'</div><div class="asset-sub">'+sub+'</div></div>'
+      +'<a class="icon-btn" href="'+dlUrl(p)+'" '+attrs+' aria-label="Скачать '+p.file+'" title="Скачать '+p.file+'">'+ic('download','ic16')+'</a></div>';
+  }
+  return '<div class="asset '+T.cls+'">'+ic('box')
+    +'<div><div class="asset-name">Source code (zip'+(p.noRel?' · main':'')+')</div><div class="asset-sub">GitHub собирает автоматически</div></div>'
+    +'<a class="icon-btn" href="'+zipUrl(p)+'" target="_blank" rel="noopener noreferrer" data-asset="'+p.id+'" aria-label="Скачать исходники" title="Исходники">'+ic('download','ic16')+'</a></div>';
+}
+function drawerHTML(p){
+  const T = TYPE[p.type];
+  const note = p.noRel
+    ? 'Файл скачивается сразу с сайта, всегда свежий — из ветки main. Исходник и обновления — <a href="'+repoUrl(p)+'" target="_blank" rel="noopener noreferrer">в репозитории</a>. Нашёл баг — <a href="'+repoUrl(p)+'/issues" target="_blank" rel="noopener noreferrer">открой Issue</a> или напиши в <a href="'+TG_BOT+'" target="_blank" rel="noopener noreferrer">бота поддержки</a>.'
+    : (p.type==='exe'
+      ? 'EXE не подписан платным сертификатом — как пройти SmartScreen и антивирус, описано в <a href="#install" data-close-drawer>гайде установки</a>. '
+      : 'Полный changelog и все версии — в <a href="'+repoUrl(p)+'/releases" target="_blank" rel="noopener noreferrer">Releases на GitHub</a>. ')
+      +'Нашёл баг — <a href="'+repoUrl(p)+'/issues" target="_blank" rel="noopener noreferrer">открой Issue</a>.';
+  const footBtn = p.noRel
+    ? '<a class="btn btn-p" href="'+dlUrl(p)+'" data-dl-file="'+p.file+'" data-dl-url="'+p.fileUrl+'" data-dl-id="'+p.id+'">'+ic('download','ic16')+'Скачать .lua</a>'
+    : '<a class="btn btn-p" href="'+relUrl(p)+'" target="_blank" rel="noopener noreferrer" data-asset="'+p.id+'">'+ic('download','ic16')+'Релиз v'+p.ver+'</a>';
+  return '<div class="dr-head"><div class="tile '+T.cls+'">'+ic(p.icon,'ic22')+'</div>'
+    +'<div class="dr-title"><h3>'+p.name+'</h3><div class="dr-badges">'+badgesHTML(p)+'</div></div>'
+    +'<button class="dr-close" data-close-drawer aria-label="Закрыть">'+ic('x')+'</button></div>'
+    +'<div class="dr-scroll">'
+    +'<div class="dr-meta"><span>'+ic('download','ic14 dl')+'<b id="drawerDl">'+fmt(p.dl)+'</b>&nbsp;загрузок</span><span>'+ic('star','ic14 st')+fmt(p.stars)+'</span><span>'+ic('clock','ic14')+fullDate(p.d)+'</span></div>'
+    +'<p class="dr-about">'+p.about+'</p>'
+    +'<div class="dr-feats" style="margin-top:16px">'+p.feats.map(f=>'<div>'+ic('check')+'<span>'+f+'</span></div>').join('')+'</div>'
+    +'<h5>Что нового</h5>'
+    +p.log.map(l=>'<div class="log-item"><div class="log-head"><span class="log-v">v'+l.v+'</span><span class="log-d">'+fullDate(l.d)+'</span></div><ul>'+l.items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>').join('')
+    +'<h5>Требования</h5><div class="req-chips">'+p.req.map(r=>'<span>'+r+'</span>').join('')+'</div>'
+    +'<h5>'+(p.type==='exe'?'Куда распаковать':'Куда положить')+'</h5>'
+    +'<div class="path"><code>'+p.path+'</code><button class="copy-btn" data-copy="'+p.path+'">'+ic('copy')+'<span>копировать</span></button></div>'
+    +'<h5>'+(p.noRel?'Файл скрипта':'Файлы релиза v'+p.ver)+'</h5>'+assetRow(p,true)+assetRow(p,false)
+    +'<p class="dr-note">'+note+'</p>'
+    +'</div>'
+    +'<div class="dr-foot">'+footBtn
+    +'<a class="btn btn-g" href="'+repoUrl(p)+'" target="_blank" rel="noopener noreferrer">'+ic('github','ic16')+'Код</a></div>';
+}
+function openDrawer(id){
+  if (currentId===id && drawer.classList.contains('open')) return;
+  const p = PROJECTS.find(x=>x.id===id);
+  if (!p) return;
+  currentId = id; lastFocus = document.activeElement;
+  drawer.innerHTML = drawerHTML(p);
+  overlay.classList.add('open'); drawer.classList.add('open');
+  document.body.classList.add('lock');
+  const btn = drawer.querySelector('.dr-close');
+  if (btn) btn.focus();
+}
+function closeDrawer(){
+  if (!drawer.classList.contains('open')) return;
+  overlay.classList.remove('open'); drawer.classList.remove('open');
+  document.body.classList.remove('lock');
+  currentId = null;
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+overlay.addEventListener('click', closeDrawer);
+function bump(id, msg, tone){
+  const p = PROJECTS.find(x=>x.id===id);
+  if (!p) return;
+  p.dl++; renderCards();
+  const el = $('drawerDl');
+  if (el && currentId===id) el.textContent = fmt(p.dl);
+  toast(msg || 'Загрузка началась — файл открыт на GitHub','download', tone || 'info');
+}
+/* ================= УСТАНОВКА ================= */
+function codeBlock(key,label){
+  return '<div class="code"><div class="code-h"><span>'+label+'</span><button class="copy-btn" data-copy-key="'+key+'">'+ic('copy')+'<span>копировать</span></button></div><pre>'+esc(COPY[key])+'</pre></div>';
+}
+function renderSteps(kind){
+  const data = STEPS[kind], panel = $('stepsPanel');
+  panel.innerHTML = data.map((s,i)=>
+    '<div class="step'+(i===data.length-1?' last':'')+'"><div class="step-n">'+(i+1)+'</div><div class="step-c"><h4>'+s.t+'</h4><p>'+s.p+'</p>'
+    +(s.code?codeBlock(s.code,s.codeLabel):'')
+    +(s.note?'<div class="callout '+(s.tone||'ok')+'">'+ic(s.tone==='warn'?'alert':'check')+'<span>'+s.note+'</span></div>':'')
+    +'</div></div>').join('');
+  panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click', ()=>{
+  document.querySelectorAll('.tab').forEach(x=>{ x.classList.remove('on'); x.setAttribute('aria-selected','false'); });
+  t.classList.add('on'); t.setAttribute('aria-selected','true');
+  renderSteps(t.dataset.tab);
+}));
+$('testDl').addEventListener('click', ()=>{
+  saveBlob(new Blob([LUA_CHECK], {type:'text/plain;charset=utf-8'}), 'dimasik_check.lua');
+  toast('dimasik_check.lua сохранён — положи в moonloader/','download','ok');
+});
+/* ================= СЕРВЕРЫ ================= */
+$('serverGrid').innerHTML = SERVERS.map(([n,name,st])=>
+  '<div class="srv" title="'+name+' — '+(st==='ok'?'протестировано':'проверяется, отчёт скоро')+'"><em>'+n+'</em><b>'+name+'</b><i class="sdot '+st+'"></i></div>').join('');
+/* ================= FAQ ================= */
+document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click', ()=>{
+  const item = q.closest('.faq-item'), wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(x=>{ x.classList.remove('open'); x.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+  if (!wasOpen){ item.classList.add('open'); q.setAttribute('aria-expanded','true'); }
+}));
+/* ================= ГЛОБАЛЬНАЯ ДЕЛЕГАЦИЯ ================= */
+document.addEventListener('click', e=>{
+  const df = e.target.closest('[data-dl-file]');
+  if (df){ e.preventDefault(); directDownload(df.dataset.dlUrl, df.dataset.dlFile, df.dataset.dlId); return; }
+  const cp = e.target.closest('[data-copy]');
+  if (cp){ copyText(cp.dataset.copy); return; }
+  const ck = e.target.closest('[data-copy-key]');
+  if (ck){ copyText(COPY[ck.dataset.copyKey]); return; }
+  const op = e.target.closest('[data-open-project]');
+  if (op){ openDrawer(op.dataset.openProject); return; }
+  const as = e.target.closest('[data-asset]');
+  if (as){ bump(as.dataset.asset); /* ссылка открывается как обычно */ }
+  const cl = e.target.closest('[data-close-drawer]');
+  if (cl){ closeDrawer(); return; }
+});
+document.addEventListener('keydown', e=>{
+  if (e.key==='Escape'){
+    if (drawer.classList.contains('open')) closeDrawer();
+    else if (menu.classList.contains('open')) closeMenu();
+    return;
+  }
+  if (e.key==='Tab' && drawer.classList.contains('open')){
+    const f = Array.from(drawer.querySelectorAll('a[href],button,[tabindex="0"]')).filter(x=>x.offsetParent!==null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length-1];
+    if (e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
+});
+/* ================= МОБИЛЬНОЕ МЕНЮ ================= */
+const burger = $('burger'), menu = $('mobileMenu'), navbar = $('navbar');
+function closeMenu(){
+  menu.classList.remove('open'); burger.classList.remove('open');
+  burger.setAttribute('aria-expanded','false'); navbar.classList.remove('menu-open');
+}
+burger.addEventListener('click', ()=>{
+  const open = !menu.classList.contains('open');
+  menu.classList.toggle('open', open); burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', String(open)); navbar.classList.toggle('menu-open', open);
+});
+menu.addEventListener('click', e=>{ if (e.target.closest('a')) closeMenu(); });
+window.addEventListener('resize', ()=>{ if (window.innerWidth>980) closeMenu(); });
+/* ================= SCROLL: прогресс, spy, параллакс ================= */
+const plxEls = Array.from(document.querySelectorAll('.plx'));
+const hero = $('top'), backTop = $('backTop'), navLinks = Array.from(document.querySelectorAll('.nav-link'));
+const secIds = ['catalog','install','servers','faq'];
+let ticking = false;
+function update(){
+  ticking = false;
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  $('navProgress').style.width = (max>0 ? (y/max*100) : 0)+'%';
+  navbar.classList.toggle('scrolled', y>10);
+  backTop.classList.toggle('show', y>600);
+  if (!reduced && y < hero.offsetHeight+120){
+    plxEls.forEach(el=>{ el.style.transform = 'translate3d(0,'+(y*parseFloat(el.dataset.speed))+'px,0)'; });
+  }
+  const pos = y + 90 + 60;
+  let cur = '';
+  secIds.forEach(id=>{
+    const el = $(id);
+    if (el && pos >= el.getBoundingClientRect().top + y) cur = id;
+  });
+  navLinks.forEach(l=>{
+    const on = l.dataset.sec===cur;
+    l.classList.toggle('active', on);
+    if (on) l.setAttribute('aria-current','true'); else l.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', ()=>{ if (!ticking){ requestAnimationFrame(update); ticking = true; } }, {passive:true});
+window.addEventListener('resize', update);
+backTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior: reduced?'auto':'smooth'}));
+/* ================= REVEAL + СЧЁТЧИКИ ================= */
+const rio = new IntersectionObserver(es=>es.forEach(en=>{
+  if (en.isIntersecting){ en.target.classList.add('in'); rio.unobserve(en.target); }
+}), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('[data-reveal]').forEach(el=>rio.observe(el));
+(function(){
+  const sums = {
+    dl:[PROJECTS.reduce((s,p)=>s+p.dl,0),'+'],
+    stars:[PROJECTS.reduce((s,p)=>s+p.stars,0),''],
+    proj:[PROJECTS.length,''],
+    srv:[SERVERS.length,'']
+  };
+  document.querySelectorAll('.count').forEach(el=>{
+    const v = sums[el.dataset.key];
+    if (!v) return;
+    el.dataset.target = v[0]; el.dataset.suffix = v[1];
+    el.textContent = fmt(v[0])+v[1];
+  });
+})();
+function animateCount(el){
+  const target = +el.dataset.target, suf = el.dataset.suffix||'';
+  if (reduced){ el.textContent = fmt(target)+suf; return; }
+  const t0 = performance.now(), dur = 1400;
+  (function step(t){
+    const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+    el.textContent = fmt(Math.round(target*e))+suf;
+    if (p<1) requestAnimationFrame(step);
+  })(t0);
+}
+const cio = new IntersectionObserver(es=>es.forEach(en=>{
+  if (en.isIntersecting){ animateCount(en.target); cio.unobserve(en.target); }
+}), {threshold:.6});
+document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+/* ================= ЗВЁЗДЫ / MARQUEE ================= */
+(function(){
+  const box = $('stars');
+  for (let i=0;i<46;i++){
+    const s = document.createElement('span');
+    s.className = 'star';
+    const sz = (1+Math.random()*1.8).toFixed(1);
+    s.style.cssText = 'left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*52).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;animation-delay:'+(Math.random()*4).toFixed(1)+'s;animation-duration:'+(2.5+Math.random()*2.5).toFixed(1)+'s';
+    box.appendChild(s);
+  }
+  const track = $('mqTrack');
+  track.innerHTML += track.innerHTML;
+})();
+/* ================= ТЕРМИНАЛ: твой реальный скрипт ================= */
+const LINES = [
+  [['f','script_name'],['p','('],['s','"CNNSF_Log"'],['p',')']],
+  [['f','script_version'],['p','('],['s','"1.0"'],['p',')']],
+  [['f','script_author'],['p','('],['s','"Dimasik"'],['p',')']],
+  [],
+  [['k','require'],['p',' '],['s','"lib.moonloader"']],
+  [['k','local'],['p',' samp '],['o','='],['p',' '],['f','require'],['p',' '],['s','"lib.samp.events"']],
+  [['k','local'],['p',' imgui '],['o','='],['p',' '],['f','require'],['p',' '],['s','"mimgui"']],
+  [],
+  [['k','function'],['p',' '],['f','main'],['p','()']],
+  [['p','  '],['k','while not'],['p',' '],['f','isSampAvailable'],['p','() '],['k','do']],
+  [['p','    '],['f','wait'],['p','('],['n','100'],['p',')']],
+  [['p','  '],['k','end']],
+  [['p','  '],['f','sampRegisterChatCommand'],['p','(']],
+  [['p','    '],['s','"cnnsf"'],['p',', togglePanel)']],
+  [['k','end']]
+];
+const termCode = $('termCode');
+const caret = document.createElement('span'); caret.className = 'caret';
+const OUT_TEXT = '✓ [CNNSF by Dimasik] загружен · /cnnsf';
+function fillInstant(){
+  termCode.innerHTML = '';
+  LINES.forEach(line=>{
+    const d = document.createElement('div'); d.className = 'tl';
+    line.forEach(([c,t])=>{ const s = document.createElement('span'); s.className = 'tk-'+c; s.textContent = t; d.appendChild(s); });
+    termCode.appendChild(d);
+  });
+  const out = document.createElement('div'); out.className = 'tl';
+  out.innerHTML = '<span class="tk-ok">'+OUT_TEXT+'</span>';
+  termCode.appendChild(out);
+}
+function typeLoop(){
+  termCode.innerHTML = '';
+  const els = LINES.map(()=>{ const d = document.createElement('div'); d.className = 'tl'; termCode.appendChild(d); return d; });
+  const out = document.createElement('div'); out.className = 'tl'; termCode.appendChild(out);
+  let li = 0, ti = 0, ci = 0, curSpan = null;
+  (function tick(){
+    if (li >= LINES.length){
+      out.innerHTML = '<span class="tk-ok">'+OUT_TEXT+'</span>';
+      out.appendChild(caret);
+      setTimeout(typeLoop, 4200);
+      return;
+    }
+    const line = LINES[li];
+    if (line.length===0){ li++; setTimeout(tick, 60); return; }
+    const tok = line[ti];
+    if (!curSpan){ curSpan = document.createElement('span'); curSpan.className = 'tk-'+tok[0]; els[li].appendChild(curSpan); }
+    ci++;
+    curSpan.textContent = tok[1].slice(0,ci);
+    els[li].appendChild(caret);
+    if (ci >= tok[1].length){
+      curSpan = null; ti++; ci = 0;
+      if (ti >= line.length){ li++; ti = 0; setTimeout(tick, 90); return; }
+    }
+    setTimeout(tick, 14+Math.random()*26);
+  })();
+}
+/* ================= INIT ================= */
+$('year').textContent = new Date().getFullYear();
+renderChips();
+renderCards();
+renderSteps('lua');
+if (reduced) fillInstant(); else typeLoop();
+update();
+})();
+</script>
+</body>
+</html>
